@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frisiania Photography — Inventaris &amp; Paklijst (v7.0)</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .checklist { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
+    .checklist li label {
+      min-height: 42px; display: flex; align-items: center; gap: 10px;
+      font-size: 0.92rem; cursor: pointer; background: var(--surface-2);
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .checklist li label.highlighted {
+      border-color: #3fb950 !important;
+      background: rgba(35, 134, 54, 0.2) !important;
+      box-shadow: 0 0 8px rgba(57, 211, 83, 0.3);
+    }
+    .checklist input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent-2); cursor: pointer; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🎒</div>
+        <div>
+          <h1>Frisiania Photography <span class="version-pill">v7.0</span></h1>
+          <small>Volledige apparatuurlijst &amp; Slimme Paklijst Generator</small>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <a class="btn" href="./index.html">📷 Start</a>
+        <a class="btn" href="./route.html">🗺️ Route &amp; Spots</a>
+        <a class="btn primary" href="./uitrusting.html">🎒 Inventaris</a>
+        <a class="btn" href="./drone.html">🚨 Zoom Alerts</a>
+        <a class="btn" href="./fotoclub.html">📘 Fotoclub</a>
+        <a class="btn" href="./portfolio.html">🖼️ Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCENARIO & PAKLIJST GENERATOR CARD -->
+    <section class="card">
+      <div class="card-top">
+        <h3>⚡ Slimme Shoot-Paklijst Generator</h3>
+        <span class="badge" id="packProgress">0 / 28 ingepakt</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin:0 0 10px 0;">
+        Kies een shoot-scenario en weersomstandigheid. De generator vinkt automatisch de juiste apparatuur voor je aan én licht deze groen op!
+      </p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Shoot Scenario / Locatie</label>
+          <select id="scenarioType" onchange="runScenarioAdvise()">
+            <option value="strand_hond">🐕 Strand / Zee met de hond</option>
+            <option value="awd_dieren">🌲 Natuur &amp; Wildlife (AWD Damherten)</option>
+            <option value="astro">🌟 Astrofotografie &amp; Nachthemel</option>
+            <option value="drone">🚁 Drone Luchtfotografie (DJI Mini 4 Pro)</option>
+            <option value="architectuur">🏛️ Architectuur &amp; Stad (Symmetrie)</option>
+            <option value="bokeh">✨ Creatief Bokeh (3D Filters)</option>
+            <option value="studio">📦 Studio &amp; Productfotografie (Fototent)</option>
+            <option value="zonsondergang">🌅 Zonsondergang met ND-Grijsfilter</option>
+            <option value="zonsverduistering">☀️ Zonne-eclips &amp; Zonnevlekken</option>
+            <option value="spotting_scope">🔎 Spotting Scope Maan &amp; Vogels</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Weer &amp; Temperatuur</label>
+          <select id="weatherType" onchange="runScenarioAdvise()">
+            <option value="zonnig_wind">Zonnig / Wind op het strand</option>
+            <option value="gouden_uur">Gouden Uur / Zacht Tegenlicht</option>
+            <option value="koud">Koud Weer (&lt;10°C) — Snelle Accudrainage</option>
+            <option value="regen_spat">Spatwater / Vochtig</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="scenarioAdviseBox" class="alert-box ok" style="margin-top:12px;">
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn accent" onclick="autoPackScenario()">🎒 Vink Geadviseerde Spullen Automatisch Aan</button>
+        <button class="btn" onclick="checkAll(false)">↺ Herstel Paklijst (Alles Uit)</button>
+      </div>
+    </section>
+
+    <!-- ZOEKBALK -->
+    <section class="card" style="margin-bottom:16px;">
+      <div style="display:flex; gap:10px; align-items:center;">
+        <input type="text" id="searchInput" placeholder="🔍 Zoek op camera, lens, filter, statief..." oninput="filterInventory()" />
+      </div>
+    </section>
+
+    <!-- INVENTARIS CATEGORIEËN -->
+    <section class="grid" id="inventoryGrid">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>📷 Camera's &amp; Drones</h3>
+            <span class="badge">3 items</span>
+          </div>
+          <ul class="checklist">
+            <li><label id="lbl-cam1"><input type="checkbox" data-id="cam1" onchange="updateProgress()" /> Canon EOS 250D (incl. witte siliconen bodycase)</label></li>
+            <li><label id="lbl-cam2"><input type="checkbox" data-id="cam2" onchange="updateProgress()" /> GoPro Hero 9 Black (Actioncam)</label></li>
+            <li><label id="lbl-cam3"><input type="checkbox" data-id="cam3" onchange="updateProgress()" /> DJI Mini 4 Pro (Drone + Smart Controller)</label></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>🔍 Lenzen &amp; Optiek</h3>
+            <span class="badge">9 items</span>
+          </div>
+          <ul class="checklist">
+            <li><label id="lbl-opt1"><input type="checkbox" data-id="opt1" onchange="updateProgress()" /> Canon EF-S 18-55mm f/3.5-5.6 IS (Kitlens)</label></li>
+            <li><label id="lbl-opt2"><input type="checkbox" data-id="opt2" onchange="updateProgress()" /> Canon EF-S 55-250mm f/4-5.6 IS (Telezoom)</label></li>
+            <li><label id="lbl-opt3"><input type="checkbox" data-id="opt3" onchange="updateProgress()" /> Canon EF 75-300mm f/4-5.6 (Telezoom)</label></li>
+            <li><label id="lbl-opt4"><input type="checkbox" data-id="opt4" onchange="updateProgress()" /> Canon EF 28-90mm (Zilver)</label></li>
+            <li><label id="lbl-opt5"><input type="checkbox" data-id="opt5" onchange="updateProgress()" /> Canon EF 28-80mm</label></li>
+            <li><label id="lbl-opt6"><input type="checkbox" data-id="opt6" onchange="updateProgress()" /> Konuspot-80 (20-60x80) Spotting Scope + T2-adapter</label></li>
+            <li><label id="lbl-opt7"><input type="checkbox" data-id="opt7" onchange="updateProgress()" /> C-AF 2x II Teleplus Teleconverter</label></li>
+            <li><label id="lbl-opt8"><input type="checkbox" data-id="opt8" onchange="updateProgress()" /> Macro-tussenringenset (13mm, 21mm, 31mm C-AF)</label></li>
+            <li><label id="lbl-opt9"><input type="checkbox" data-id="opt9" onchange="updateProgress()" /> 0.45x Super Wide Angle Lens (58mm)</label></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>🕶️ Filters &amp; Zonnekappen (58mm)</h3>
+            <span class="badge">5 items</span>
+          </div>
+          <ul class="checklist">
+            <li><label id="lbl-flt1"><input type="checkbox" data-id="flt1" onchange="updateProgress()" /> Circulair Polarisatiefilter (CPL) 58mm</label></li>
+            <li><label id="lbl-flt2"><input type="checkbox" data-id="flt2" onchange="updateProgress()" /> 2x Grijsfilter (ND-filter) 58mm</label></li>
+            <li><label id="lbl-flt3"><input type="checkbox" data-id="flt3" onchange="updateProgress()" /> 2x Kleur-/effectfilter (rood/magenta) 58mm</label></li>
+            <li><label id="lbl-flt4"><input type="checkbox" data-id="flt4" onchange="updateProgress()" /> UV- / Beschermfilter 58mm</label></li>
+            <li><label id="lbl-flt5"><input type="checkbox" data-id="flt5" onchange="updateProgress()" /> Zonnekappen (Canon ET-63, ET-60 &amp; Rubber)</label></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>🔭 Statieven &amp; Ondersteuning</h3>
+            <span class="badge">4 items</span>
+          </div>
+          <ul class="checklist">
+            <li><label id="lbl-stp1"><input type="checkbox" data-id="stp1" onchange="updateProgress()" /> XS Series Monopod (Eenpootstatief)</label></li>
+            <li><label id="lbl-stp2"><input type="checkbox" data-id="stp2" onchange="updateProgress()" /> Reis-/Foto-driepootstatief (inclusief kop)</label></li>
+            <li><label id="lbl-stp3"><input type="checkbox" data-id="stp3" onchange="updateProgress()" /> Flexibel Mini-statief (GorillaPod-type)</label></li>
+            <li><label id="lbl-stp4"><input type="checkbox" data-id="stp4" onchange="updateProgress()" /> Metalen Tafelstatief</label></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>💡 Flitsers &amp; Studioverlichting</h3>
+            <span class="badge">4 items</span>
+          </div>
+          <ul class="checklist">
+            <li><label id="lbl-fls1"><input type="checkbox" data-id="fls1" onchange="updateProgress()" /> Canon Speedlite 270EX II Opzetflitser</label></li>
+            <li><label id="lbl-fls2"><input type="checkbox" data-id="fls2" onchange="updateProgress()" /> Fototent / Light Tent set + Achtergronddoeken</label></li>
+            <li><label id="lbl-fls3"><input type="checkbox" data-id="fls3" onchange="updateProgress()" /> 2x Studio-spots met Slimme Lampen</label></li>
+            <li><label id="lbl-fls4"><input type="checkbox" data-id="fls4" onchange="updateProgress()" /> Fototent Tafelbeugel / Statief</label></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <h3>🎒 Accessoires &amp; 3D-Prints</h3>
+            <span class="badge">6 items</span>
+          </div>
+          <ul class="checklist">
+            <li><label id="lbl-acc1"><input type="checkbox" data-id="acc1" onchange="updateProgress()" /> Canon RS-60E3 Bedrade Ontspanner</label></li>
+            <li><label id="lbl-acc2"><input type="checkbox" data-id="acc2" onchange="updateProgress()" /> Fotografie Kristallen Bol (Lensball) + Voet</label></li>
+            <li><label id="lbl-acc3"><input type="checkbox" data-id="acc3" onchange="updateProgress()" /> 3D-geprint Bahtinov-masker (58mm)</label></li>
+            <li><label id="lbl-acc4"><input type="checkbox" data-id="acc4" onchange="updateProgress()" /> 3D-geprinte Bokeh-maskerset (hart, ster, hondenpoot)</label></li>
+            <li><label id="lbl-acc5"><input type="checkbox" data-id="acc5" onchange="updateProgress()" /> 3D-geprinte Zonnefilterhouder 58mm (ISO 12312-2)</label></li>
+            <li><label id="lbl-acc6"><input type="checkbox" data-id="acc6" onchange="updateProgress()" /> Camerarugzak (Zwart met rode flex-indeling)</label></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Frisiania Photography · v7.0</span>
+    <span>NAS Pad: /web/fotoset/uitrusting.html</span>
+  </footer>
+
+  <script>
+    const PACK_KEY = "frisiania_packlist_v70";
+
+    const scenarioPresets = {
+      'strand_hond': {
+        ids: ['cam1', 'opt2', 'flt1', 'acc6', 'stp1'],
+        title: '🐕 Strand / Zee met de hond',
+        text: '<strong>Geadviseerde Set-up:</strong> Canon EOS 250D + Witte Siliconen Case (tegen stuifzand), Canon EF-S 55-250mm IS telezoom, CPL 58mm polarisatiefilter (tegen reflecties op nat zand) en Camerarugzak.<br/><strong>⚠️ Strandregel:</strong> Wissel nooit van lens op het strand i.v.m. opwaaiend fijnzand!'
+      },
+      'awd_dieren': {
+        ids: ['cam1', 'opt2', 'stp1', 'acc6'],
+        title: '🌲 Natuur & Wildlife (AWD Damherten)',
+        text: '<strong>Geadviseerde Set-up:</strong> Canon EOS 250D + EF-S 55-250mm f/4-5.6 IS telezoom op XS Monopod. Fotografeer op ooghoogte van het dier in Stand Tv (1/250s tot 1/1000s).'
+      },
+      'astro': {
+        ids: ['cam1', 'opt1', 'stp2', 'acc1', 'acc3', 'acc6'],
+        title: '🌟 Astrofotografie & Nachthemel',
+        text: '<strong>Geadviseerde Set-up:</strong> EOS 250D, EF-S 18-55mm op 18mm f/3.5, Reis-driepootstatief, RS-60E3 kabelontspanner en 3D Bahtinov-masker op MF.'
+      },
+      'drone': {
+        ids: ['cam3', 'acc6'],
+        title: '🚁 Drone Luchtfotografie',
+        text: '<strong>Geadviseerde Set-up:</strong> DJI Mini 4 Pro, Smart Controller, reserve-accu\\'s (in warme zak). Check GoDrone voor no-flyzones en windkracht.'
+      },
+      'architectuur': {
+        ids: ['cam1', 'opt1', 'opt9', 'stp2', 'acc6'],
+        title: '🏛️ Architectuur & Stad',
+        text: '<strong>Geadviseerde Set-up:</strong> EOS 250D, 18-55mm (op 18mm f/8) of 0.45x Groothoek op driepootstatief. Zorg voor strakke verticale lijnen.'
+      },
+      'bokeh': {
+        ids: ['cam1', 'opt2', 'acc4', 'acc6'],
+        title: '✨ Creatief Bokeh',
+        text: '<strong>Geadviseerde Set-up:</strong> EOS 250D, EF-S 55-250mm IS + 3D Bokeh-maskerset (hondenpootje/ster). Stand Av op kleinste f-waarde.'
+      },
+      'studio': {
+        ids: ['cam1', 'opt1', 'fls2', 'fls3', 'fls4', 'stp4'],
+        title: '📦 Studio & Productfotografie',
+        text: '<strong>Geadviseerde Set-up:</strong> EOS 250D, 18-55mm op Stand M (1/125s f/8 ISO 100), Fototent met slimme studio-spots en tafelstatief.'
+      },
+      'zonsondergang': {
+        ids: ['cam1', 'opt1', 'flt2', 'flt1', 'stp2', 'acc1'],
+        title: '🌅 Zonsondergang met ND-Grijsfilter',
+        text: '<strong>Geadviseerde Set-up:</strong> EOS 250D op driepootstatief met 58mm ND-grijsfilter voor dromerig vervaagd water en kabelontspanner.'
+      },
+      'zonsverduistering': {
+        ids: ['cam1', 'opt2', 'acc5', 'stp2', 'acc1'],
+        title: '☀️ Zonne-eclips & Zonnevlekken',
+        text: '<strong>Geadviseerde Set-up:</strong> EOS 250D, 55-250mm IS + 3D-geprinte zonnefilterhouder met ISO 12312-2 gecertificeerde zonnefolie.'
+      },
+      'spotting_scope': {
+        ids: ['cam1', 'opt6', 'stp2', 'acc1'],
+        title: '🔎 Spotting Scope Maan & Vogels',
+        text: '<strong>Geadviseerde Set-up:</strong> EOS 250D aangesloten via T2-adapter op de Konuspot-80 (20-60x80) Spotting Scope op strak driepootstatief.'
+      }
+    };
+
+    function runScenarioAdvise() {
+      const type = document.getElementById('scenarioType').value;
+      const weather = document.getElementById('weatherType').value;
+      const box = document.getElementById('scenarioAdviseBox');
+      const p = scenarioPresets[type];
+
+      let weatherExtra = '';
+      if (weather === 'koud') {
+        weatherExtra = '<br/><strong>🥶 Koud Weer Tip (&lt;10°C):</strong> LiPo-accu\\'s verliezen capaciteit in de kou. Bewaar reserve-accu\\'s in je warme binnenzak tot gebruik!';
+      } else if (weather === 'zonnig_wind') {
+        weatherExtra = '<br/><strong>🌬️ Wind & Stuifzand Tip:</strong> Gebruik het CPL-polarisatiefilter tegen schittering en wissel nooit lenzen in de open wind.';
+      } else if (weather === 'regen_spat') {
+        weatherExtra = '<br/><strong>🌧️ Spatwater Tip:</strong> De witte siliconen case beschermt je 250D. Houd een droogdoekje paraat voor de frontlens.';
+      }
+
+      box.innerHTML = (p ? p.text : '') + weatherExtra;
+      highlightScenarioItems(p ? p.ids : []);
+    }
+
+    function highlightScenarioItems(ids) {
+      document.querySelectorAll('.checklist label').forEach(lbl => lbl.classList.remove('highlighted'));
+      ids.forEach(id => {
+        const lbl = document.getElementById(`lbl-${id}`);
+        if (lbl) lbl.classList.add('highlighted');
+      });
+    }
+
+    function autoPackScenario() {
+      const type = document.getElementById('scenarioType').value;
+      const p = scenarioPresets[type];
+      if (!p) return;
+
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      p.ids.forEach(id => {
+        const cb = document.querySelector(`input[data-id="${id}"]`);
+        if (cb) cb.checked = true;
+      });
+      updateProgress();
+      highlightScenarioItems(p.ids);
+    }
+
+    function updateProgress() {
+      const all = document.querySelectorAll('input[type="checkbox"]');
+      const checked = document.querySelectorAll('input[type="checkbox"]:checked');
+      document.getElementById('packProgress').textContent = `${checked.length} / ${all.length} ingepakt`;
+      
+      const state = {};
+      all.forEach(cb => {
+        if (cb.dataset.id) state[cb.dataset.id] = cb.checked;
+      });
+      localStorage.setItem(PACK_KEY, JSON.stringify(state));
+    }
+
+    function checkAll(status) {
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = status);
+      document.querySelectorAll('.checklist label').forEach(lbl => lbl.classList.remove('highlighted'));
+      updateProgress();
+    }
+
+    function filterInventory() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('#inventoryGrid li').forEach(li => {
+        const text = li.textContent.toLowerCase();
+        li.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    function loadURLParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const sc = urlParams.get('scenario');
+      if (sc && scenarioPresets[sc]) {
+        document.getElementById('scenarioType').value = sc;
+        autoPackScenario();
+      } else {
+        runScenarioAdvise();
+      }
+    }
+
+    loadURLParams();
+  </script>
+</body>
+</html>
