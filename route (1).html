@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frisiania Photography — Route &amp; Fotospot Adviseur (v8.0)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🗺️</div>
+        <div>
+          <h1>Frisiania Photography <span class="version-pill">v8.0</span></h1>
+          <small>AI-Route Planner &amp; Fotospot Adviseur</small>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <a class="btn" href="./index.html">📷 Start</a>
+        <a class="btn primary" href="./route.html">🗺️ Route &amp; Spots</a>
+        <a class="btn" href="./uitrusting.html">🎒 Inventaris</a>
+        <a class="btn" href="./drone.html">🚁 Drone &amp; Weer</a>
+        <a class="btn" href="./fotoclub.html">📘 Fotoclub</a>
+        <a class="btn" href="./portfolio.html">🖼️ Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-top">
+        <h3>📍 Slimme AI-Fotospot Generator</h3>
+        <span class="badge">Route Adviseur v8.0</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin:0 0 12px 0;">
+        Stel een route van A naar B in om de beste fotospots op jouw traject te berekenen:
+      </p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Selecteer Preset</label>
+          <select id="routePreset" onchange="applyRoutePreset()">
+            <option value="custom">✍️ Eigen Route Invoeren</option>
+            <option value="nijmegen_duesseldorf" selected>Nijmegen ➔ Düsseldorf (Rijn &amp; Grensstreek)</option>
+            <option value="duinen_strand">Haarlem / AWD ➔ Bloemendaal aan Zee</option>
+            <option value="gelderse_poort">Gelderse Poort &amp; Ooijpolder (Uiterwaarden)</option>
+            <option value="utrecht_maastricht">Utrecht ➔ Maastricht (Kastelen &amp; Heuvelland)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Fotothema / Focus</label>
+          <select id="themeType" onchange="generateRouteSpots()">
+            <option value="natuur">🌲 Natuur, Wildlife &amp; Stiltegebieden</option>
+            <option value="architectuur">🏛️ Architectuur, Kastelen &amp; Skylines</option>
+            <option value="landschap">🌅 Landschap, Meren &amp; Uitzichtpunten</option>
+            <option value="strand">🐕 Strand, Zee &amp; Stuifzand</option>
+            <option value="drone">🚁 Drone Vliegzones (buiten CTR)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-top:10px;">
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">📍 Startpunt (Punt A)</label>
+          <input type="text" id="startLoc" value="Nijmegen" oninput="markCustom()" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">🏁 Eindpunt (Punt B)</label>
+          <input type="text" id="endLoc" value="Düsseldorf" oninput="markCustom()" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Vervoer</label>
+          <select id="transportType">
+            <option value="auto">🚗 Auto</option>
+            <option value="boot">🚢 Boot / Varen</option>
+            <option value="fiets">🚲 Fiets</option>
+            <option value="benenwagen">🥾 Wandelen</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn primary" style="flex:1;" onclick="generateRouteSpots()">⚡ Bereken AI Fotospots</button>
+        <button class="btn accent" onclick="openGoogleMaps()">🗺️ Open Route in Google Maps</button>
+      </div>
+    </section>
+
+    <section class="grid" id="spotsGrid">
+    </section>
+  </main>
+
+  <footer>
+    <span>Frisiania Photography · v8.0</span>
+    <span>NAS Pad: /web/fotoset/route.html</span>
+  </footer>
+
+  <script>
+    const presets = {
+      'nijmegen_duesseldorf': {
+        start: 'Nijmegen',
+        end: 'Düsseldorf',
+        spots: [
+          {
+            km: 'KM 0', title: 'Waalbrug & Veur-Lent Eiland (Nijmegen)', type: '🏛️ Architectuur & Rivier',
+            gear: 'Canon EF-S 18-55mm (op 18mm) + Reis-driepootstatief', settings: 'Stand Av, f/8, ISO 100, RS-60E3 kabelontspanner',
+            tip: 'Strak perspectief vanaf het stadseiland bij het blauwe uur.', scenario: 'architectuur'
+          },
+          {
+            km: 'KM 35', title: 'Rheinbrücke Emmerich am Rhein', type: '🚢 Industrie & Hangbrug',
+            gear: 'Canon EF-S 55-250mm IS + CPL 58mm Polarisatiefilter', settings: 'Stand Av, f/8, ISO 100-200',
+            tip: 'Duitslands langste hangbrug bij zonsondergang.', scenario: 'zonsondergang'
+          },
+          {
+            km: 'KM 115', title: 'MedienHafen & Rheinturm (Düsseldorf)', type: '🏛️ Moderne Architectuur',
+            gear: 'Canon EF-S 18-55mm + 2x ND-grijsfilter 58mm op statief', settings: 'Stand M, 5s - 15s sluitertijd, f/11, ISO 100',
+            tip: 'Futuristische Gehry-gebouwen en lange sluitertijd.', scenario: 'zonsondergang'
+          }
+        ]
+      },
+      'duinen_strand': {
+        start: 'Amsterdamse Waterleidingduinen', end: 'Bloemendaal aan Zee',
+        spots: [
+          {
+            km: 'KM 0', title: 'Ingang Pannenland / AWD (Vogelenzang)', type: '🌲 Natuur & Wildlife',
+            gear: 'Canon EF-S 55-250mm f/4-5.6 IS + XS Series Monopod', settings: 'Stand Tv, 1/250s - 1/1000s, ISO 200-800',
+            tip: 'Damherten op ooghoogte fotograferen op de XS Monopod.', scenario: 'awd_dieren'
+          },
+          {
+            km: 'KM 14', title: 'Strand Parnassia & Bloemendaal aan Zee', type: '🐕 Strand & Zee',
+            gear: 'Canon EF-S 55-250mm IS + Witte Siliconen Case', settings: 'Stand Tv, 1/1000s - 1/2000s, ISO 200-400',
+            tip: 'Opspattend zeewater & rennende honden bevriezen. ⚠️ Wissel nooit lenzen op het strand!', scenario: 'strand_hond'
+          }
+        ]
+      }
+    };
+
+    function markCustom() { document.getElementById('routePreset').value = 'custom'; }
+
+    function applyRoutePreset() {
+      const key = document.getElementById('routePreset').value;
+      if (key !== 'custom' && presets[key]) {
+        document.getElementById('startLoc').value = presets[key].start;
+        document.getElementById('endLoc').value = presets[key].end;
+      }
+      generateRouteSpots();
+    }
+
+    function generateRouteSpots() {
+      const start = document.getElementById('startLoc').value.trim() || 'Startpunt';
+      const end = document.getElementById('endLoc').value.trim() || 'Eindpunt';
+      const key = document.getElementById('routePreset').value;
+      const grid = document.getElementById('spotsGrid');
+      grid.innerHTML = '';
+
+      let spotsList = (key !== 'custom' && presets[key]) ? presets[key].spots : [
+        {
+          km: 'KM 0', title: `Startlocatie bij ${start}`, type: '🌲 Fotospot A',
+          gear: 'Canon EF-S 18-55mm IS', settings: 'Stand Av, f/8, ISO 100',
+          tip: `Overzichtsfoto maken bij de start van je rit in ${start}.`, scenario: 'architectuur'
+        },
+        {
+          km: 'Eindpunt', title: `Panorama bij ${end}`, type: '🌅 Fotospot B',
+          gear: 'Canon EF-S 55-250mm IS + Monopod', settings: 'Stand Tv, 1/500s, ISO 200',
+          tip: `Mooi uitzicht bij aankomst in ${end}.`, scenario: 'zonsondergang'
+        }
+      ];
+
+      spotsList.forEach(spot => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-top">
+            <h3>📍 ${spot.title}</h3>
+            <span class="badge">${spot.km}</span>
+          </div>
+          <span class="badge" style="width:fit-content; margin-bottom:6px;">${spot.type}</span>
+          <div class="detail-block">
+            <strong>📷 Aanbevolen Gear:</strong> ${spot.gear}<br/>
+            <strong>⚙️ Instellingen:</strong> ${spot.settings}<br/>
+            <strong>💡 Fototip:</strong> ${spot.tip}
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.title)}" target="_blank">📍 Open in Maps</a>
+            <a class="btn accent" href="./uitrusting.html?scenario=${spot.scenario || 'awd_dieren'}">🎒 Vink aan op Paklijst ➔</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openGoogleMaps() {
+      const start = encodeURIComponent(document.getElementById('startLoc').value.trim());
+      const end = encodeURIComponent(document.getElementById('endLoc').value.trim());
+      if (start && end) {
+        window.open(`https://www.google.com/maps/dir/${start}/${end}`, '_blank');
+      }
+    }
+
+    generateRouteSpots();
+  </script>
+</body>
+</html>

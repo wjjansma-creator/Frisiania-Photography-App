@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frisiania Photography — Instelwiel &amp; Shoot Advies (v7.0)</title>
+  <title>Frisiania Photography — Instelwiel &amp; Shoot Advies (v8.0 Fixed)</title>
   <link rel="stylesheet" href="./style.css" />
   <style>
     .selector-grid {
@@ -45,7 +45,7 @@
       <div class="brand">
         <div class="brand-icon">📷</div>
         <div>
-          <h1>Frisiania Photography <span class="version-pill">v7.0</span></h1>
+          <h1>Frisiania Photography <span class="version-pill">v8.0</span></h1>
           <small>Canon EOS 250D · Synology NAS Suite</small>
         </div>
       </div>
@@ -53,7 +53,7 @@
         <a class="btn primary" href="./index.html">📷 Start</a>
         <a class="btn" href="./route.html">🗺️ Route &amp; Spots</a>
         <a class="btn" href="./uitrusting.html">🎒 Inventaris</a>
-        <a class="btn" href="./drone.html">🚨 Zoom Alerts</a>
+        <a class="btn" href="./drone.html">🚁 Drone &amp; Weer</a>
         <a class="btn" href="./fotoclub.html">📘 Fotoclub</a>
         <a class="btn" href="./portfolio.html">🖼️ Portfolio</a>
       </nav>
@@ -71,12 +71,12 @@
         Kies een camerastand op het instelwiel voor direct advies en instellingsrichtlijnen:
       </p>
 
-      <div class="selector-grid">
-        <button class="select-btn active" onclick="selectMode('M', this)">M<small>Handmatig</small></button>
-        <button class="select-btn" onclick="selectMode('Av', this)">Av<small>Diafragma</small></button>
-        <button class="select-btn" onclick="selectMode('Tv', this)">Tv<small>Sluitertijd</small></button>
-        <button class="select-btn" onclick="selectMode('P', this)">P<small>Programma</small></button>
-        <button class="select-btn" onclick="selectMode('SCN', this)">SCN<small>Scènes</small></button>
+      <div class="selector-grid" id="modeSelectorGrid">
+        <button class="select-btn mode-btn active" onclick="selectMode('M', this)">M<small>Handmatig</small></button>
+        <button class="select-btn mode-btn" onclick="selectMode('Av', this)">Av<small>Diafragma</small></button>
+        <button class="select-btn mode-btn" onclick="selectMode('Tv', this)">Tv<small>Sluitertijd</small></button>
+        <button class="select-btn mode-btn" onclick="selectMode('P', this)">P<small>Programma</small></button>
+        <button class="select-btn mode-btn" onclick="selectMode('SCN', this)">SCN<small>Scènes</small></button>
       </div>
 
       <div class="alert-box ok" id="modeInfoBox">
@@ -94,30 +94,30 @@
         Selecteer wat je gaat fotograferen om direct het beste stappenplan en apparatuuradvies te zien:
       </p>
 
-      <div class="selector-grid">
-        <button class="select-btn active" onclick="selectScenario('strand_hond', this)">🐕 Strand<small>met Hond</small></button>
-        <button class="select-btn" onclick="selectScenario('natuur', this)">🌲 Natuur<small>Wildlife</small></button>
-        <button class="select-btn" onclick="selectScenario('astro', this)">🌟 Astro<small>Nachthemel</small></button>
-        <button class="select-btn" onclick="selectScenario('architectuur', this)">🏛️ Stad<small>Gebouwen</small></button>
-        <button class="select-btn" onclick="selectScenario('product', this)">📦 Studio<small>Fototent</small></button>
-        <button class="select-btn" onclick="selectScenario('bokeh', this)">✨ Bokeh<small>3D Filter</small></button>
-        <button class="select-btn" onclick="selectScenario('drone', this)">🚁 Drone<small>Mini 4 Pro</small></button>
-        <button class="select-btn" onclick="selectScenario('route', this)">🗺️ Route<small>Fotospots</small></button>
+      <div class="selector-grid" id="scenarioSelectorGrid">
+        <button class="select-btn scenario-btn active" onclick="selectScenario('strand_hond', this)">🐕 Strand<small>met Hond</small></button>
+        <button class="select-btn scenario-btn" onclick="selectScenario('natuur', this)">🌲 Natuur<small>Wildlife</small></button>
+        <button class="select-btn scenario-btn" onclick="selectScenario('astro', this)">🌟 Astro<small>Nachthemel</small></button>
+        <button class="select-btn scenario-btn" onclick="selectScenario('architectuur', this)">🏛️ Stad<small>Gebouwen</small></button>
+        <button class="select-btn scenario-btn" onclick="selectScenario('product', this)">📦 Studio<small>Fototent</small></button>
+        <button class="select-btn scenario-btn" onclick="selectScenario('bokeh', this)">✨ Bokeh<small>3D Filter</small></button>
+        <button class="select-btn scenario-btn" onclick="selectScenario('drone', this)">🚁 Drone<small>Mini 4 Pro</small></button>
+        <button class="select-btn scenario-btn" onclick="selectScenario('route', this)">🗺️ Route<small>Fotospots</small></button>
       </div>
 
       <div id="scenarioResultBox" class="alert-box ok" style="margin-top:12px;">
-        <strong>🐕 Strand / Zee met de hond:</strong> Stand Tv op 1/1000s tot 1/2000s om actie &amp; waterdruppels te bevriezen. Canon EF-S 55-250mm f/4-5.6 IS telezoom + CPL 58mm polarisatiefilter (tegen schittering op nat zand). Siliconen bodycase beschermt tegen stuifzand.
+        <strong>🐕 Strand / Zee met de hond:</strong> Stand Tv op 1/1000s tot 1/2000s. Canon EF-S 55-250mm IS + CPL 58mm polarisatiefilter. Witte siliconen case beschermt je 250D tegen zand en opwaaiend zout spatwater.
       </div>
 
       <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-        <a id="actionLink" class="btn accent" href="./uitrusting.html?scenario=strand_hond">🎒 Vink Strandspullen aan &amp; Open Paklijst ➔</a>
-        <a class="btn" href="./drone.html">🚨 Zoom Alerts &amp; Weer</a>
+        <a id="actionLink" class="btn accent" href="./uitrusting.html?scenario=strand_hond">🎒 Vink aan &amp; Open Paklijst ➔</a>
+        <a class="btn" href="./fotoclub.html">📘 Fotoclub Spiekbrief</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>Frisiania Photography · v7.0</span>
+    <span>Frisiania Photography · v8.0</span>
     <span>NAS Pad: /web/fotoset/index.html</span>
   </footer>
 
@@ -125,7 +125,7 @@
     let activeScenario = 'strand_hond';
 
     const modeTexts = {
-      'M': '<strong>Stand M (Handmatig):</strong> Volledige controle over Diafragma, Sluitertijd en ISO. Gebruiken bij Astrofotografie (Bahtinov-masker), Maanfoto\\'s via Spotting Scope, Studio/Fototent en ND-grijsfilters.',
+      'M': '<strong>Stand M (Handmatig):</strong> Volledige controle over Diafragma, Sluitertijd en ISO. Gebruiken bij Astrofotografie (Bahtinov-masker), Maanfoto\'s via Spotting Scope, Studio/Fototent en ND-grijsfilters.',
       'Av': '<strong>Stand Av (Diafragmaprioriteit):</strong> Jij kiest het diafragma (bijv. f/3.5 voor zachte achtergrond of f/8-f/11 voor scherpe landschappen), de camera regelt de sluitertijd.',
       'Tv': '<strong>Stand Tv (Sluitertijdprioriteit):</strong> Jij kiest de sluitertijd (bijv. 1/1000s voor rennende honden of 1/500s op de boot), de camera regelt het diafragma.',
       'P': '<strong>Stand P (Programma-automaat):</strong> Snelle stand voor onderweg waarbij ISO en flitser handmatig instelbaar blijven.',
@@ -165,8 +165,8 @@
       },
       'drone': {
         link: './drone.html',
-        btnText: '🚨 Open Zoom Alerts & Drone Dashboard ➔',
-        text: '<strong>🚁 DJI Mini 4 Pro Drone:</strong> Controleer GoDrone no-flyzones en UAV Forecast wind op vlieghoogte. Reserve-accu\\'s bij koud weer in warme binnenzak bewaren.'
+        btnText: '🚁 Open Drone Pre-Flight Checklist ➔',
+        text: '<strong>🚁 DJI Mini 4 Pro Drone:</strong> Controleer GoDrone no-flyzones en UAV Forecast wind op vlieghoogte. Reserve-accu\'s bij koud weer in warme binnenzak bewaren.'
       },
       'route': {
         link: './route.html',
@@ -176,22 +176,14 @@
     };
 
     function selectMode(key, btn) {
-      document.querySelectorAll('.selector-grid button').forEach(b => {
-        if (['M','Av','Tv','P','SCN'].includes(b.textContent.split('\\n')[0].trim())) {
-          b.classList.remove('active');
-        }
-      });
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('modeInfoBox').innerHTML = modeTexts[key];
     }
 
     function selectScenario(key, btn) {
       activeScenario = key;
-      document.querySelectorAll('.selector-grid button').forEach(b => {
-        if (!['M','Av','Tv','P','SCN'].includes(b.textContent.split('\\n')[0].trim())) {
-          b.classList.remove('active');
-        }
-      });
+      document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const item = scenarioData[key];
       if (item) {

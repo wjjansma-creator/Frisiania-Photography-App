@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frisiania Photography — Portfolio &amp; NAS Beheer (v7.0)</title>
+  <title>Frisiania Photography — Portfolio &amp; NAS Beheer (v8.0)</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand">
         <div class="brand-icon">🖼️</div>
         <div>
-          <h1>Frisiania Photography <span class="version-pill">v7.0</span></h1>
+          <h1>Frisiania Photography <span class="version-pill">v8.0</span></h1>
           <small>Synology Photos &amp; NAS Beheer</small>
         </div>
       </div>
@@ -20,7 +20,7 @@
         <a class="btn" href="./index.html">📷 Start</a>
         <a class="btn" href="./route.html">🗺️ Route &amp; Spots</a>
         <a class="btn" href="./uitrusting.html">🎒 Inventaris</a>
-        <a class="btn" href="./drone.html">🚨 Zoom Alerts</a>
+        <a class="btn" href="./drone.html">🚁 Drone &amp; Weer</a>
         <a class="btn" href="./fotoclub.html">📘 Fotoclub</a>
         <a class="btn primary" href="./portfolio.html">🖼️ Portfolio</a>
       </nav>
@@ -30,22 +30,28 @@
   <main>
     <section class="card">
       <div class="card-top">
-        <h3>📂 Synology NAS Bestandsstructuur</h3>
-        <span class="badge">Beheer</span>
+        <h3>🗄️ Synology Photos NAS Mappenstructuur</h3>
+        <span class="badge">NAS Archief</span>
       </div>
-      <p style="font-size:0.9rem;">
-        Alle foto- en webbestanden worden automatisch gesynchroniseerd tussen Google Drive (<code>GEMINI/Frisiania</code>) en je Synology NAS via Cloud Sync:
+      <p style="color:var(--muted); font-size:0.88rem;">
+        Overzicht van de web-app bestanden op je Synology NAS webserver:
       </p>
-      <div class="alert-box ok">
-        <strong>🌐 Web-App Map:</strong> <code>/web/fotoset/</code><br/>
-        <strong>📷 Fotoarchief Map:</strong> <code>/photo/Frisiania_Archives/</code><br/>
-        <strong>📱 Synology Photos App:</strong> Direct toegankelijk op je telefoon via je lokale NAS IP-adres
+
+      <div class="detail-block">
+        <strong>📂 NAS Web Server Map:</strong> <code>/web/fotoset/</code><br/>
+        - 📄 <code>index.html</code> (Startpagina &amp; Scenario Selector)<br/>
+        - 📄 <code>route.html</code> (AI Route &amp; Fotospot Planner)<br/>
+        - 📄 <code>uitrusting.html</code> (Inventaris &amp; Paklijst)<br/>
+        - 📄 <code>drone.html</code> (FlyWise Drone &amp; Weather Dashboard)<br/>
+        - 📄 <code>fotoclub.html</code> (Spiekbrief &amp; Theorie)<br/>
+        - 📄 <code>portfolio.html</code> (NAS Beheer)<br/>
+        - 🎨 <code>style.css</code> (Centraal Stylesheet)
       </div>
     </section>
   </main>
 
   <footer>
-    <span>Frisiania Photography · v7.0</span>
+    <span>Frisiania Photography · v8.0</span>
     <span>NAS Pad: /web/fotoset/portfolio.html</span>
   </footer>
 </body>
