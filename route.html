@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frisiania Photography — Route &amp; Fotospot Adviseur (v7.0)</title>
+  <title>Frisiania Photography — Route &amp; Fotospot Adviseur (v8.0)</title>
   <link rel="stylesheet" href="./style.css" />
-  <style>
-    .detail-block { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 0.88rem; }
-    .detail-block strong { color: #58a6ff; }
-  </style>
 </head>
 <body>
   <header>
@@ -16,7 +12,7 @@
       <div class="brand">
         <div class="brand-icon">🗺️</div>
         <div>
-          <h1>Frisiania Photography <span class="version-pill">v7.0</span></h1>
+          <h1>Frisiania Photography <span class="version-pill">v8.0</span></h1>
           <small>AI-Route Planner &amp; Fotospot Adviseur</small>
         </div>
       </div>
@@ -24,7 +20,7 @@
         <a class="btn" href="./index.html">📷 Start</a>
         <a class="btn primary" href="./route.html">🗺️ Route &amp; Spots</a>
         <a class="btn" href="./uitrusting.html">🎒 Inventaris</a>
-        <a class="btn" href="./drone.html">🚨 Zoom Alerts</a>
+        <a class="btn" href="./drone.html">🚁 Drone &amp; Weer</a>
         <a class="btn" href="./fotoclub.html">📘 Fotoclub</a>
         <a class="btn" href="./portfolio.html">🖼️ Portfolio</a>
       </nav>
@@ -35,17 +31,17 @@
     <section class="card">
       <div class="card-top">
         <h3>📍 Slimme AI-Fotospot Generator</h3>
-        <span class="badge">Route Adviseur v7.0</span>
+        <span class="badge">Route Adviseur v8.0</span>
       </div>
       <p style="color:var(--muted); font-size:0.88rem; margin:0 0 12px 0;">
-        Stel een onbekende of nieuwe route in. De AI analyseert het traject en genereert concrete fotostops afgestemd op jouw Canon EOS 250D &amp; DJI Mini 4 Pro gear!
+        Stel een route van A naar B in om de beste fotospots op jouw traject te berekenen:
       </p>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
         <div>
-          <label style="font-size:0.8rem; color:var(--muted);">Selecteer Preset of Type Handmatig</label>
+          <label style="font-size:0.8rem; color:var(--muted);">Selecteer Preset</label>
           <select id="routePreset" onchange="applyRoutePreset()">
-            <option value="custom">✍️ Eigen Route Invoeren (Handmatig)</option>
+            <option value="custom">✍️ Eigen Route Invoeren</option>
             <option value="nijmegen_duesseldorf" selected>Nijmegen ➔ Düsseldorf (Rijn &amp; Grensstreek)</option>
             <option value="duinen_strand">Haarlem / AWD ➔ Bloemendaal aan Zee</option>
             <option value="gelderse_poort">Gelderse Poort &amp; Ooijpolder (Uiterwaarden)</option>
@@ -53,7 +49,7 @@
           </select>
         </div>
         <div>
-          <label style="font-size:0.8rem; color:var(--muted);">Fotothema / Focus voor vandaag</label>
+          <label style="font-size:0.8rem; color:var(--muted);">Fotothema / Focus</label>
           <select id="themeType" onchange="generateRouteSpots()">
             <option value="natuur">🌲 Natuur, Wildlife &amp; Stiltegebieden</option>
             <option value="architectuur">🏛️ Architectuur, Kastelen &amp; Skylines</option>
@@ -67,28 +63,19 @@
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-top:10px;">
         <div>
           <label style="font-size:0.8rem; color:var(--muted);">📍 Startpunt (Punt A)</label>
-          <input type="text" id="startLoc" value="Nijmegen" placeholder="Bijv. Nijmegen, Arnhem, Adres..." oninput="markCustom()" />
+          <input type="text" id="startLoc" value="Nijmegen" oninput="markCustom()" />
         </div>
         <div>
-          <label style="font-size:0.8rem; color:var(--muted);">🏁 Eindpunt / Bestemming (Punt B)</label>
-          <input type="text" id="endLoc" value="Düsseldorf" placeholder="Bijv. Düsseldorf, Bloemendaal, Adres..." oninput="markCustom()" />
+          <label style="font-size:0.8rem; color:var(--muted);">🏁 Eindpunt (Punt B)</label>
+          <input type="text" id="endLoc" value="Düsseldorf" oninput="markCustom()" />
         </div>
         <div>
-          <label style="font-size:0.8rem; color:var(--muted);">Vervoersmiddel</label>
+          <label style="font-size:0.8rem; color:var(--muted);">Vervoer</label>
           <select id="transportType">
             <option value="auto">🚗 Auto</option>
             <option value="boot">🚢 Boot / Varen</option>
             <option value="fiets">🚲 Fiets</option>
             <option value="benenwagen">🥾 Wandelen</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:0.8rem; color:var(--muted);">Licht &amp; Tijdstip</label>
-          <select id="lightType">
-            <option value="gouden_uur">🌅 Gouden Uur / Zonsondergang</option>
-            <option value="daglicht">☀️ Overdag / Fel Zonlicht</option>
-            <option value="nacht">🌙 Nacht / Blauwe Uur</option>
-            <option value="bewolkt">☁️ Bewolkt / Zacht Licht</option>
           </select>
         </div>
       </div>
@@ -99,13 +86,12 @@
       </div>
     </section>
 
-    <!-- FOTOSPOTS DISPLAY GRID -->
     <section class="grid" id="spotsGrid">
     </section>
   </main>
 
   <footer>
-    <span>Frisiania Photography · v7.0</span>
+    <span>Frisiania Photography · v8.0</span>
     <span>NAS Pad: /web/fotoset/route.html</span>
   </footer>
 
@@ -116,138 +102,40 @@
         end: 'Düsseldorf',
         spots: [
           {
-            km: 'KM 0',
-            title: 'Waalbrug & Veur-Lent Eiland (Nijmegen)',
-            type: '🏛️ Architectuur & Rivier',
-            gear: 'Canon EF-S 18-55mm (op 18mm) + Reis-driepootstatief',
-            settings: 'Stand Av, f/8, ISO 100, RS-60E3 kabelontspanner',
-            tip: 'Strak perspectief vanaf het stadseiland. Prachtig tijdens het blauwe uur met reflecties in de Waal.',
-            scenario: 'architectuur'
+            km: 'KM 0', title: 'Waalbrug & Veur-Lent Eiland (Nijmegen)', type: '🏛️ Architectuur & Rivier',
+            gear: 'Canon EF-S 18-55mm (op 18mm) + Reis-driepootstatief', settings: 'Stand Av, f/8, ISO 100, RS-60E3 kabelontspanner',
+            tip: 'Strak perspectief vanaf het stadseiland bij het blauwe uur.', scenario: 'architectuur'
           },
           {
-            km: 'KM 35',
-            title: 'Rheinbrücke Emmerich am Rhein',
-            type: '🚢 Industrie & Hangbrug',
-            gear: 'Canon EF-S 55-250mm IS + CPL 58mm Polarisatiefilter',
-            settings: 'Stand Av, f/8, ISO 100-200',
-            tip: 'Duitslands langste hangbrug. Polarisatiefilter weert schittering op het Rijnwater bij zonsondergang.',
-            scenario: 'zonsondergang'
+            km: 'KM 35', title: 'Rheinbrücke Emmerich am Rhein', type: '🚢 Industrie & Hangbrug',
+            gear: 'Canon EF-S 55-250mm IS + CPL 58mm Polarisatiefilter', settings: 'Stand Av, f/8, ISO 100-200',
+            tip: 'Duitslands langste hangbrug bij zonsondergang.', scenario: 'zonsondergang'
           },
           {
-            km: 'KM 70',
-            title: 'Kasteel Moyland (Bedburg-Hau)',
-            type: '🏰 Kastelen & Historie',
-            gear: 'Canon EF-S 18-55mm IS of 0.45x Groothoek',
-            settings: 'Stand Av, f/8-f/11, ISO 100',
-            tip: 'Neogotisch waterslot met een spiegelgladde slotgracht. Ideaal om de regel van derden en symmetrie toe te passen.',
-            scenario: 'architectuur'
-          },
-          {
-            km: 'KM 115',
-            title: 'MedienHafen & Rheinturm (Düsseldorf)',
-            type: '🏛️ Moderne Architectuur',
-            gear: 'Canon EF-S 18-55mm + 2x ND-grijsfilter 58mm op driepootstatief',
-            settings: 'Stand M, 5s - 15s sluitertijd, f/11, ISO 100',
-            tip: 'Futuristische Gehry-gebouwen. Gebruik het ND-grijsfilter voor dromerig vervaagd water in de havenkom.',
-            scenario: 'zonsondergang'
+            km: 'KM 115', title: 'MedienHafen & Rheinturm (Düsseldorf)', type: '🏛️ Moderne Architectuur',
+            gear: 'Canon EF-S 18-55mm + 2x ND-grijsfilter 58mm op statief', settings: 'Stand M, 5s - 15s sluitertijd, f/11, ISO 100',
+            tip: 'Futuristische Gehry-gebouwen en lange sluitertijd.', scenario: 'zonsondergang'
           }
         ]
       },
       'duinen_strand': {
-        start: 'Amsterdamse Waterleidingduinen',
-        end: 'Bloemendaal aan Zee',
+        start: 'Amsterdamse Waterleidingduinen', end: 'Bloemendaal aan Zee',
         spots: [
           {
-            km: 'KM 0',
-            title: 'Ingang Pannenland / AWD (Vogelenzang)',
-            type: '🌲 Natuur & Wildlife',
-            gear: 'Canon EF-S 55-250mm f/4-5.6 IS + XS Series Monopod',
-            settings: 'Stand Tv, 1/250s - 1/1000s, ISO 200-800',
-            tip: 'Damherten op ooghoogte fotograferen. Blijf op de paden en gebruik de monopod voor stabiele tele-shots.',
-            scenario: 'awd_dieren'
+            km: 'KM 0', title: 'Ingang Pannenland / AWD (Vogelenzang)', type: '🌲 Natuur & Wildlife',
+            gear: 'Canon EF-S 55-250mm f/4-5.6 IS + XS Series Monopod', settings: 'Stand Tv, 1/250s - 1/1000s, ISO 200-800',
+            tip: 'Damherten op ooghoogte fotograferen op de XS Monopod.', scenario: 'awd_dieren'
           },
           {
-            km: 'KM 8',
-            title: 'Duinmeer Oosterduin & Zandvoortsche Vink',
-            type: '🌅 Landschap & Reflectie',
-            gear: 'Canon EF-S 18-55mm IS + CPL 58mm Polarisatiefilter',
-            settings: 'Stand Av, f/8, ISO 100',
-            tip: 'Spiegeling van de duinvegetatie in het stille water. Perfect bij vroege ochtendmist.',
-            scenario: 'zonsondergang'
-          },
-          {
-            km: 'KM 14',
-            title: 'Strand Parnassia & Bloemendaal aan Zee',
-            type: '🐕 Strand & Zee',
-            gear: 'Canon EF-S 55-250mm IS + Witte Siliconen Case + Camerarugzak',
-            settings: 'Stand Tv, 1/1000s - 1/2000s, ISO 200-400',
-            tip: 'Opspattend zeewater en rennende honden haarscherp bevriezen. ⚠️ Wissel nooit van lens op het strand i.v.m. stuifzand!',
-            scenario: 'strand_hond'
-          }
-        ]
-      },
-      'gelderse_poort': {
-        start: 'Nijmegen',
-        end: 'Millingen aan de Rijn',
-        spots: [
-          {
-            km: 'KM 5',
-            title: 'Stadswaard & Oude Waal (Ooijpolder)',
-            type: '🌲 Uiterwaarden & Vogels',
-            gear: 'Canon EF-S 55-250mm IS + XS Series Monopod',
-            settings: 'Stand Tv, 1/500s - 1/1000s, ISO 200-400',
-            tip: 'Fotografeer Konikpaarden en watervogels langs het struinpad.',
-            scenario: 'awd_dieren'
-          },
-          {
-            km: 'KM 18',
-            title: 'Millingerwaard & Ruige Rijnstrangen',
-            type: '🌲 Ruige Natuur & Beverburchten',
-            gear: 'Canon EF-S 55-250mm IS + 2x Teleconverter (optioneel)',
-            settings: 'Stand Tv, 1/500s, ISO 400',
-            tip: 'Stiltegebied met beversporen en wilde runderen. Houd voldoende afstand.',
-            scenario: 'awd_dieren'
-          }
-        ]
-      },
-      'utrecht_maastricht': {
-        start: 'Utrecht',
-        end: 'Maastricht',
-        spots: [
-          {
-            km: 'KM 20',
-            title: 'Kasteel de Haar (Haarzuilens)',
-            type: '🏰 Kastelen & Parken',
-            gear: 'Canon EF-S 18-55mm IS + Driepootstatief',
-            settings: 'Stand Av, f/8, ISO 100',
-            tip: 'Grootste kasteel van Nederland met kasteeltuinen en grachten.',
-            scenario: 'architectuur'
-          },
-          {
-            km: 'KM 90',
-            title: 'Kasteel van Valkenburg & Heuvelland Panorama',
-            type: '🌅 Heuvelland & Ruïne',
-            gear: 'Canon EF-S 18-55mm + 0.45x Groothoek',
-            settings: 'Stand Av, f/8 - f/11, ISO 100',
-            tip: 'Weids uitzicht over de Limburgse heuvels bij zonsondergang.',
-            scenario: 'zonsondergang'
-          },
-          {
-            km: 'KM 170',
-            title: 'Sint Servaasbrug & Maasboulevard (Maastricht)',
-            type: '🏛️ Historische Stad & Rivier',
-            gear: 'Canon EF-S 18-55mm + CPL 58mm Filter op statief',
-            settings: 'Stand Av, f/8, ISO 100',
-            tip: 'Oudste brug van Nederland over de Maas met avondverlichting.',
-            scenario: 'architectuur'
+            km: 'KM 14', title: 'Strand Parnassia & Bloemendaal aan Zee', type: '🐕 Strand & Zee',
+            gear: 'Canon EF-S 55-250mm IS + Witte Siliconen Case', settings: 'Stand Tv, 1/1000s - 1/2000s, ISO 200-400',
+            tip: 'Opspattend zeewater & rennende honden bevriezen. ⚠️ Wissel nooit lenzen op het strand!', scenario: 'strand_hond'
           }
         ]
       }
     };
 
-    function markCustom() {
-      document.getElementById('routePreset').value = 'custom';
-    }
+    function markCustom() { document.getElementById('routePreset').value = 'custom'; }
 
     function applyRoutePreset() {
       const key = document.getElementById('routePreset').value;
@@ -262,148 +150,21 @@
       const start = document.getElementById('startLoc').value.trim() || 'Startpunt';
       const end = document.getElementById('endLoc').value.trim() || 'Eindpunt';
       const key = document.getElementById('routePreset').value;
-      const theme = document.getElementById('themeType').value;
       const grid = document.getElementById('spotsGrid');
       grid.innerHTML = '';
 
-      let spotsList = [];
-      if (key !== 'custom' && presets[key]) {
-        spotsList = presets[key].spots;
-      } else {
-        if (theme === 'natuur') {
-          spotsList = [
-            {
-              km: 'Start Spot',
-              title: `Stadspark & Rivieroevers bij ${start}`,
-              type: '🌲 Natuur & Flora',
-              gear: 'Canon EF-S 18-55mm f/3.5-5.6 IS',
-              settings: 'Stand Av, f/5.6 - f/8, ISO 200',
-              tip: `Zoek naar oude bomenlanen of waterpartijen aan de rand van ${start}.`,
-              scenario: 'awd_dieren'
-            },
-            {
-              km: 'Halverwege',
-              title: `Natuurreservaat & Uiterwaarde tussen ${start} & ${end}`,
-              type: '🌲 Wildlife & Stiltegebied',
-              gear: 'Canon EF-S 55-250mm IS + XS Monopod',
-              settings: 'Stand Tv, 1/500s - 1/1000s, ISO 200-400',
-              tip: `Zoek halverwege het traject naar stiltegebieden. Gebruik de telezoom op monopod voor schuwe vogels of dieren.`,
-              scenario: 'awd_dieren'
-            },
-            {
-              km: 'Bestemming',
-              title: `Buitengebied & Bosrand bij ${end}`,
-              type: '🌲 Panoramanatuur',
-              gear: 'Canon EF-S 18-55mm + CPL 58mm Polarisatiefilter',
-              settings: 'Stand Av, f/8, ISO 100',
-              tip: `Draai het polarisatiefilter om het groen van de bladeren en de blauwe lucht extra verzadigd te maken.`,
-              scenario: 'zonsondergang'
-            }
-          ];
-        } else if (theme === 'architectuur') {
-          spotsList = [
-            {
-              km: 'Start Spot',
-              title: `Historisch Centrum & Bruggen in ${start}`,
-              type: '🏛️ Historische Architectuur',
-              gear: 'Canon EF-S 18-55mm (op 18mm) + Reis-driepootstatief',
-              settings: 'Stand Av, f/8 - f/11, ISO 100',
-              tip: `Strakke symmetrische lijnen van monumentale gebouwen en bruggen in ${start}.`,
-              scenario: 'architectuur'
-            },
-            {
-              km: 'Halverwege',
-              title: `Kasteel of Industrieel Erfgoed langs A-naar-B Traject`,
-              type: '🏰 Monument & Historie',
-              gear: 'Canon EF-S 18-55mm of 0.45x Groothoek',
-              settings: 'Stand Av, f/8, ISO 100',
-              tip: `Let op de lichtinval op oude bakstenen muren en slotgrachten.`,
-              scenario: 'architectuur'
-            },
-            {
-              km: 'Aankomst',
-              title: `Moderne Skyline & Kades bij ${end}`,
-              type: '🏛️ Moderne Architectuur',
-              gear: 'Canon EF-S 18-55mm + 2x ND-grijsfilter 58mm op statief',
-              settings: 'Stand M, 2s - 10s sluitertijd, f/11, ISO 100',
-              tip: `Maak een lange sluitertijdopname bij het invallen van de avond voor dromerig rimpelloos water.`,
-              scenario: 'zonsondergang'
-            }
-          ];
-        } else if (theme === 'strand') {
-          spotsList = [
-            {
-              km: 'Duinovergang',
-              title: `Duinen & Panoramapad richting ${end}`,
-              type: '🐕 Duin & Helmgras',
-              gear: 'Canon EF-S 18-55mm IS + CPL 58mm Filter',
-              settings: 'Stand Av, f/8, ISO 100',
-              tip: `Leg de slingerende paadjes door het helmgras vast richting de zee.`,
-              scenario: 'strand_hond'
-            },
-            {
-              km: 'Strand & Zee',
-              title: `Strand & Branding bij ${end}`,
-              type: '🐕 Strand & Actiefotografie',
-              gear: 'Canon EF-S 55-250mm IS + Witte Siliconen Bodycase',
-              settings: 'Stand Tv, 1/1000s - 1/2000s, ISO 200-400',
-              tip: `Rennende honden & opspattend zeewater haarscherp bevriezen. ⚠️ Houd de camera dicht i.v.m. zand!`,
-              scenario: 'strand_hond'
-            }
-          ];
-        } else if (theme === 'drone') {
-          spotsList = [
-            {
-              km: 'Vliegspot 1',
-              title: `Open Polder- & Merengebied rond ${start}`,
-              type: '🚁 Vrije Drone Vliegzone',
-              gear: 'DJI Mini 4 Pro + Smart Controller',
-              settings: '4K/30fps, ISO 100, D-Cinelike',
-              tip: `Controleer GoDrone. Buiten CTR-gebieden kun je hier veilig vliegen tot 120m hoogte.`,
-              scenario: 'drone'
-            },
-            {
-              km: 'Vliegspot 2',
-              title: `Uiterwaarde of Rivierkronkel richting ${end}`,
-              type: '🚁 Drone Panoramaview',
-              gear: 'DJI Mini 4 Pro + Reserve-accu\'s',
-              settings: 'Verticale 4K Shoot & Pano Mode',
-              tip: `Maak een haakse luchtfoto (top-down view) van kronkelende paadjes of watergangen.`,
-              scenario: 'drone'
-            }
-          ];
-        } else {
-          spotsList = [
-            {
-              km: 'Start',
-              title: `Panoramapunten rondom ${start}`,
-              type: '🌅 Landschap & Uitzicht',
-              gear: 'Canon EF-S 18-55mm (18mm f/8) + Statief',
-              settings: 'Stand Av, f/8, ISO 100',
-              tip: `Zoek naar verhoogde dijken of uitkijkpunten bij de start.`,
-              scenario: 'zonsondergang'
-            },
-            {
-              km: 'Tussenstop',
-              title: `Waterplas & Kolk tussen ${start} & ${end}`,
-              type: '🌅 Waterspiegeling',
-              gear: 'Canon EF-S 18-55mm + CPL 58mm Polarisatiefilter',
-              settings: 'Stand Av, f/8, ISO 100',
-              tip: `Gebruik het CPL-filter om hinderlijke reflecties op het wateroppervlak weg te filteren.`,
-              scenario: 'zonsondergang'
-            },
-            {
-              km: 'Bestemming',
-              title: `Zonsondergang Locatie bij ${end}`,
-              type: '🌅 Gouden Uur Highlight',
-              gear: 'Canon EF-S 18-55mm + 2x ND-grijsfilter 58mm + RS-60E3 kabelontspanner',
-              settings: 'Stand M, 2s - 8s sluitertijd, f/11, ISO 100',
-              tip: `Zet de camera stevig op het driepootstatief voor de zonsondergang.`,
-              scenario: 'zonsondergang'
-            }
-          ];
+      let spotsList = (key !== 'custom' && presets[key]) ? presets[key].spots : [
+        {
+          km: 'KM 0', title: `Startlocatie bij ${start}`, type: '🌲 Fotospot A',
+          gear: 'Canon EF-S 18-55mm IS', settings: 'Stand Av, f/8, ISO 100',
+          tip: `Overzichtsfoto maken bij de start van je rit in ${start}.`, scenario: 'architectuur'
+        },
+        {
+          km: 'Eindpunt', title: `Panorama bij ${end}`, type: '🌅 Fotospot B',
+          gear: 'Canon EF-S 55-250mm IS + Monopod', settings: 'Stand Tv, 1/500s, ISO 200',
+          tip: `Mooi uitzicht bij aankomst in ${end}.`, scenario: 'zonsondergang'
         }
-      }
+      ];
 
       spotsList.forEach(spot => {
         const card = document.createElement('article');
@@ -414,16 +175,14 @@
             <span class="badge">${spot.km}</span>
           </div>
           <span class="badge" style="width:fit-content; margin-bottom:6px;">${spot.type}</span>
-          
           <div class="detail-block">
             <strong>📷 Aanbevolen Gear:</strong> ${spot.gear}<br/>
             <strong>⚙️ Instellingen:</strong> ${spot.settings}<br/>
             <strong>💡 Fototip:</strong> ${spot.tip}
           </div>
-
           <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.title)}" target="_blank">📍 Open Spot in Maps</a>
-            <a class="btn accent" href="./uitrusting.html?scenario=${spot.scenario || 'strand_hond'}">🎒 Vink aan &amp; Open Paklijst ➔</a>
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.title)}" target="_blank">📍 Open in Maps</a>
+            <a class="btn accent" href="./uitrusting.html?scenario=${spot.scenario || 'awd_dieren'}">🎒 Vink aan op Paklijst ➔</a>
           </div>
         `;
         grid.appendChild(card);
@@ -435,8 +194,6 @@
       const end = encodeURIComponent(document.getElementById('endLoc').value.trim());
       if (start && end) {
         window.open(`https://www.google.com/maps/dir/${start}/${end}`, '_blank');
-      } else {
-        alert("Vul A.U.B. een start- en eindpunt in.");
       }
     }
 
