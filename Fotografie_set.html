@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="aurora">
+  <title>Frisiania Photography &amp; Drone Suite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora Style Tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+
+      /* 2. Shared Tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      --sage-strong-tint: color-mix(in srgb, var(--tertiary) 22%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 48%, transparent);
+      --amber-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --amber-border: color-mix(in srgb, var(--warning) 45%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 45%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 45%, transparent);
+      --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+
+      /* Dashboard / Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.16;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .suite-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .header-subtitle {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      font-size: var(--body-size);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    /* Buttons & Controls */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-positive {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: var(--sage-border);
+    }
+
+    .btn-positive:hover:not(:disabled) {
+      background: var(--sage-strong-tint);
+    }
+
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      letter-spacing: 0.03em;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .section-desc {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .metric-delta.is-positive { color: var(--tertiary); }
+    .metric-delta.is-warning { color: var(--warning); }
+    .metric-delta.is-error { color: var(--error); }
+    .metric-delta.is-primary { color: var(--primary); }
+
+    /* Status Chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sage-border);
+    }
+
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid var(--cyan-border);
+    }
+
+    .chip-amber {
+      background: var(--amber-tint);
+      color: var(--warning);
+      border: 1px solid var(--amber-border);
+    }
+
+    .chip-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    .chip-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+
+    /* Form Fields */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-ctrl {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .input-ctrl:hover, .select-ctrl:hover {
+      border-color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Two-column asymmetric splits */
+    .split-weather {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-route {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-drone {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Chips / Preset Buttons */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Weather Telemetry Cards & Raincoat Banner */
+    .raincoat-advisory {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .raincoat-advisory.is-rain-alert {
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-border);
+      box-shadow: inset 4px 0 0 var(--tertiary);
+    }
+
+    .raincoat-advisory-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .raincoat-advisory-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+    }
+
+    .raincoat-advisory.is-rain-alert .raincoat-advisory-title {
+      color: var(--tertiary);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .telemetry-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .telemetry-num {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Sliders */
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .range-ctrl {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    /* 7-Day Forecast SVG Chart */
+    .forecast-chart-wrap {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 210px;
+    }
+
+    .forecast-svg {
+      width: 100%;
+      height: 165px;
+      display: block;
+    }
+
+    .day-bar-group {
+      cursor: pointer;
+    }
+
+    .day-bar-group:hover .day-bar-bg {
+      fill: var(--surface-container-high);
+    }
+
+    /* Packing List */
+    .packing-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      min-height: 52px;
+    }
+
+    .pack-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .pack-item.is-checked {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
+    .pack-item.raincoat-auto-active {
+      background: var(--sage-strong-tint);
+      border: 1px solid var(--tertiary);
+      box-shadow: inset 4px 0 0 var(--tertiary);
+    }
+
+    .pack-item.raincoat-auto-active .pack-title {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .pack-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pack-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .pack-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .pack-title {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .pack-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Drone Checklist & Status */
+    .drone-verdict {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .drone-verdict.status-go {
+      background: var(--sage-tint);
+      border-color: var(--sage-border);
+    }
+
+    .drone-verdict.status-caution {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+    }
+
+    .drone-verdict.status-nogo {
+      background: var(--error-tint);
+      border-color: var(--error-border);
+    }
+
+    .checklist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .check-row:hover {
+      background: var(--surface-container-high);
+    }
+
+    .check-row.is-done {
+      border-color: var(--sage-border);
+      background: var(--sage-tint);
+    }
+
+    /* Catalog Grid & Table */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+
+    .catalog-search-wrap {
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .gear-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .gear-card.is-loaned {
+      border-color: var(--amber-border);
+      background: var(--amber-tint);
+    }
+
+    .gear-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .gear-specs {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .gear-notes {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .gear-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    /* Reference Tables & KALLAX SVG */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm);
+      border-bottom: var(--hairline-strong);
+    }
+
+    .data-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    .kallax-svg {
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+      display: block;
+    }
+
+    .inline-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inline-banner.is-visible {
+      display: flex;
+    }
+
+    .inline-banner.is-info {
+      background: var(--cyan-tint);
+      border: 1px solid var(--cyan-border);
+      color: var(--on-primary-container);
+    }
+
+    .inline-banner.is-success {
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-border);
+      color: var(--tertiary);
+    }
+
+    .inline-banner.is-warn {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      color: var(--warning);
+    }
+
+    .route-advice-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .advice-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .advice-list li {
+      line-height: 1.45;
+    }
+
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .loan-edit-row {
+      margin-top: var(--space-sm);
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .hidden-panel {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .split-weather,
+      .split-route,
+      .split-drone,
+      .ref-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .header-top {
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Header -->
+    <header class="suite-header">
+      <div class="header-top">
+        <div>
+          <h1>Frisiania Photography &amp; Drone Suite</h1>
+          <p class="header-subtitle">Editie 10.0 — Canon EOS 250D uitrusting, DJI Mini 4 Pro vluchtcheck, interactieve shoot- &amp; route-adviseur en weersafhankelijk regenhoes-beheer.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm" onclick="exportSuiteData()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Exporteer paklijst (.txt)
+          </button>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-reset-suite" onclick="handleResetSuite(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Standaard herstellen
+          </button>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="Snelnavigatie modules">
+        <a href="#weer-sectie" class="jump-link">Weer &amp; Regenhoes</a>
+        <a href="#paklijst-sectie" class="jump-link">Paklijst</a>
+        <a href="#route-sectie" class="jump-link">Route-adviseur</a>
+        <a href="#drone-sectie" class="jump-link">DJI Mini 4 Pro Check</a>
+        <a href="#catalogus-sectie" class="jump-link">Uitrusting (32) &amp; KALLAX</a>
+      </nav>
+
+      <div id="global-status-banner" class="inline-banner" role="status" aria-live="polite">
+        <span id="global-status-text"></span>
+        <button type="button" class="btn btn-sm" onclick="dismissBanner()">Sluiten</button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Live overzicht">
+      <article class="metric-tile">
+        <span class="data-label">Neerslag &amp; JJC RI-9</span>
+        <div class="metric-value" id="kpi-rain-value">—</div>
+        <div class="metric-delta" id="kpi-rain-delta">Laden…</div>
+      </article>
+      <article class="metric-tile">
+        <span class="data-label">DJI Mini 4 Pro Status</span>
+        <div class="metric-value" id="kpi-drone-value">—</div>
+        <div class="metric-delta" id="kpi-drone-delta">Laden…</div>
+      </article>
+      <article class="metric-tile">
+        <span class="data-label">Paklijst Voortgang</span>
+        <div class="metric-value" id="kpi-pack-value">—</div>
+        <div class="metric-delta" id="kpi-pack-delta">Laden…</div>
+      </article>
+      <article class="metric-tile">
+        <span class="data-label">Uitrusting Beschikbaar</span>
+        <div class="metric-value" id="kpi-gear-value">—</div>
+        <div class="metric-delta" id="kpi-gear-delta">Laden…</div>
+      </article>
+    </section>
+
+    <!-- Section 1: Weather & Date Selector + JJC RI-9 Automatic Raincoat Advisor -->
+    <section id="weer-sectie" class="panel" aria-labelledby="weer-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="weer-heading">Weer- &amp; Datumkiezer (Open-Meteo Weermodel)</h2>
+          <p class="section-desc">Kies een datum en shoot-locatie. Bij verwachte neerslag (&ge; 0,2 mm of &ge; 40% regenkans) adviseert de suite de <strong>JJC RI-9 Camera Regenhoes</strong> en vinkt deze direct groen gemarkeerd aan op je paklijst.</p>
+        </div>
+        <span class="status-chip chip-cyan" id="weather-model-badge">Open-Meteo profiel · 25 dec 2026</span>
+      </div>
+
+      <div class="split-weather">
+        <!-- Weather Controls -->
+        <div class="well">
+          <div class="form-row">
+            <div class="field-group">
+              <label for="weather-location" class="field-label">Locatie (Regio / Gebied)</label>
+              <select id="weather-location" class="select-ctrl" onchange="onWeatherInputChange()">
+                <option value="alkmaar">Alkmaar (Noord-Holland) — 52.63°N, 4.75°O</option>
+                <option value="awd">Amsterdamse Waterleidingduinen (AWD) — 52.33°N, 4.54°O</option>
+                <option value="friesland">Friesland / Sneekermeer — 53.03°N, 5.74°O</option>
+                <option value="texel">Texel / Waddeneiland — 53.06°N, 4.80°O</option>
+                <option value="rijn">De Rijn (Arnhem – Koblenz) — 51.99°N, 5.90°O</option>
+                <option value="veluwe">Veluwe / Posbank — 52.03°N, 6.02°O</option>
+                <option value="biesbosch">Biesbosch Nationaal Park — 51.76°N, 4.78°O</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="weather-date" class="field-label">Datum (15-daagse horizon)</label>
+              <input type="date" id="weather-date" class="input-ctrl" value="2026-12-25" min="2026-12-25" max="2027-01-08" onchange="onWeatherInputChange()">
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label for="weather-timeslot" class="field-label">Dagdeel / Lichtmoment</label>
+              <select id="weather-timeslot" class="select-ctrl" onchange="onWeatherInputChange()">
+                <option value="ochtend">Ochtend · Uur voor zonsopkomst (ca. 07:45–09:00)</option>
+                <option value="middag" selected>Middag · Daglicht (ca. 12:00–15:00)</option>
+                <option value="goud">Gouden uur · Uur voor zonsondergang (ca. 15:30–16:45)</option>
+                <option value="nacht">Nacht / Astro (ca. 21:00–02:00)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="fetchLocationWeatherForecast()">
+              <i data-lucide="cloud-rain-wind" aria-hidden="true"></i>
+              Weerbericht ophalen &amp; checken
+            </button>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Sneltest Weerscenario (Open-Meteo Simulatie)</span>
+            <div class="chip-row">
+              <button type="button" class="filter-pill is-active" id="scen-auto" onclick="applyWeatherScenario('auto')">Prognose voor datum</button>
+              <button type="button" class="filter-pill" id="scen-rain" onclick="applyWeatherScenario('rain')">Regenbui (4,8 mm · 85%)</button>
+              <button type="button" class="filter-pill" id="scen-wind" onclick="applyWeatherScenario('wind')">Harde wind (44 km/u)</button>
+              <button type="button" class="filter-pill" id="scen-clear" onclick="applyWeatherScenario('clear')">Helder winterweer (2°C)</button>
+            </div>
+          </div>
+
+          <div class="slider-grid">
+            <div class="field-group">
+              <div class="slider-head">
+                <label for="slider-precip-mm" class="field-label">Neerslag (mm)</label>
+                <span class="mono-val" id="val-precip-mm">0.0 mm</span>
+              </div>
+              <input type="range" id="slider-precip-mm" class="range-ctrl" min="0" max="15" step="0.2" value="0" oninput="onManualWeatherSlider()">
+            </div>
+
+            <div class="field-group">
+              <div class="slider-head">
+                <label for="slider-precip-prob" class="field-label">Neerslagkans (%)</label>
+                <span class="mono-val" id="val-precip-prob">15%</span>
+              </div>
+              <input type="range" id="slider-precip-prob" class="range-ctrl" min="0" max="100" step="5" value="15" oninput="onManualWeatherSlider()">
+            </div>
+
+            <div class="field-group">
+              <div class="slider-head">
+                <label for="slider-wind" class="field-label">Wind / Vlagen (km/u)</label>
+                <span class="mono-val" id="val-wind">14 km/u</span>
+              </div>
+              <input type="range" id="slider-wind" class="range-ctrl" min="0" max="65" step="1" value="14" oninput="onManualWeatherSlider()">
+            </div>
+
+            <div class="field-group">
+              <div class="slider-head">
+                <label for="slider-temp" class="field-label">Temperatuur (&deg;C)</label>
+                <span class="mono-val" id="val-temp">4 &deg;C</span>
+              </div>
+              <input type="range" id="slider-temp" class="range-ctrl" min="-8" max="28" step="1" value="4" oninput="onManualWeatherSlider()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather Verdict + JJC RI-9 Card + 7-Day SVG -->
+        <div>
+          <div class="raincoat-advisory" id="raincoat-advisory-card" aria-live="polite">
+            <div class="raincoat-advisory-head">
+              <div class="raincoat-advisory-title" id="raincoat-advisory-title">
+                <i data-lucide="umbrella" aria-hidden="true"></i>
+                <span id="raincoat-title-text">Weerstatus controleren…</span>
+              </div>
+              <span class="status-chip chip-neutral" id="raincoat-status-chip">—</span>
+            </div>
+            <p id="raincoat-advisory-body">Selecteer een datum en locatie om de neerslagprognose te bekijken.</p>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="data-label">Temperatuur</span>
+              <span class="telemetry-num" id="tel-temp">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="data-label">Neerslag</span>
+              <span class="telemetry-num" id="tel-rain">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="data-label">Regenkans</span>
+              <span class="telemetry-num" id="tel-prob">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="data-label">Wind / Stoten</span>
+              <span class="telemetry-num" id="tel-wind">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="data-label">Bewolking</span>
+              <span class="telemetry-num" id="tel-clouds">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="data-label">KP-index &amp; Zon</span>
+              <span class="telemetry-num" id="tel-kp">—</span>
+            </div>
+          </div>
+
+          <div class="forecast-chart-wrap">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="data-label">7-daagse neerslag- &amp; windprognose (klik een dag om te kiezen)</span>
+              <span class="data-label" style="color: var(--primary);">Blauw = regen (mm) · Groen = JJC RI-9 aan</span>
+            </div>
+            <svg id="forecast-svg" class="forecast-svg" viewBox="0 0 640 165" role="img" aria-label="7-daagse weersverwachting neerslag en wind"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Smart Packing List -->
+    <section id="paklijst-sectie" class="panel" aria-labelledby="paklijst-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="paklijst-heading">Slimme Paklijst &amp; Regenbescherming</h2>
+          <p class="section-desc">Synchroniseert automatisch met het weerbericht en je route-advies. De <strong>JJC RI-9 Camera Regenhoes</strong> licht groen op en wordt automatisch aangevinkt zodra regen wordt verwacht.</p>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm" onclick="applyPackingPreset('natuur')">Preset: Natuur &amp; Vogels</button>
+          <button type="button" class="btn btn-sm" onclick="applyPackingPreset('drone')">Preset: Dronevlucht</button>
+          <button type="button" class="btn btn-sm" onclick="applyPackingPreset('astro')">Preset: Astro &amp; Nacht</button>
+          <button type="button" class="btn btn-sm" onclick="clearPackingChecks()">Alles uitvinken</button>
+        </div>
+      </div>
+
+      <div id="packing-loan-warning" class="inline-banner is-warn" style="margin-bottom: var(--space-md);">
+        <span id="packing-loan-text"></span>
+      </div>
+
+      <div id="packing-list-container" class="packing-list"></div>
+
+      <div class="form-row" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+        <div class="field-group">
+          <label for="custom-pack-input" class="field-label">Extra item toevoegen aan paklijst</label>
+          <input type="text" id="custom-pack-input" class="input-ctrl" placeholder="Bijv. Extra LP-E17 accu, microvezeldoekje, landingsmat">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addCustomPackingItem()">
+          <i data-lucide="plus" aria-hidden="true"></i>
+          Toevoegen aan paklijst
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Route & Shoot Advisor -->
+    <section id="route-sectie" class="panel" aria-labelledby="route-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="route-heading">Interactieve Route- &amp; Shoot-adviseur (Wat · Waar · Wanneer)</h2>
+          <p class="section-desc">Kies een shoot-type of typ vrij wat je gaat doen. De adviseur combineert je Canon EOS 250D-inventaris, uitleenstatus, compositieregels en de actuele weersverwachting.</p>
+        </div>
+        <button type="button" class="btn btn-positive" onclick="syncAdviceToPackingList()">
+          <i data-lucide="backpack" aria-hidden="true"></i>
+          Zet aanbevolen items op paklijst
+        </button>
+      </div>
+
+      <div class="split-route">
+        <div class="well">
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label for="route-wat" class="field-label">1. Wat ga je fotograferen / filmen?</label>
+            <input type="text" id="route-wat" class="input-ctrl" value="Natuur &amp; Vogels met spotting scope" oninput="updateRouteAdvice()">
+          </div>
+
+          <div style="margin-bottom: var(--space-md);">
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Snelkeuze Shoot-profiel</span>
+            <div class="chip-row">
+              <button type="button" class="filter-pill is-active" data-preset="Natuur & Vogels met spotting scope" onclick="selectShootPreset(this)">Natuur &amp; Vogels</button>
+              <button type="button" class="filter-pill" data-preset="Dronevliegen DJI Mini 4 Pro" onclick="selectShootPreset(this)">Dronevliegen</button>
+              <button type="button" class="filter-pill" data-preset="Meerdaagse boottocht op de Rijn" onclick="selectShootPreset(this)">Boottocht / Water</button>
+              <button type="button" class="filter-pill" data-preset="Sterren & Astrofotografie" onclick="selectShootPreset(this)">Astro / Nacht</button>
+              <button type="button" class="filter-pill" data-preset="Macrofotografie met tussenringen" onclick="selectShootPreset(this)">Macro (13/21/31mm)</button>
+              <button type="button" class="filter-pill" data-preset="Creatief Bokeh-masker & Lensball" onclick="selectShootPreset(this)">Bokeh &amp; Lensball</button>
+              <button type="button" class="filter-pill" data-preset="Productfotografie in Fototent" onclick="selectShootPreset(this)">Studio / Fototent</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="route-waar" class="field-label">2. Waar? (Overgenomen of vrij)</label>
+              <input type="text" id="route-waar" class="input-ctrl" value="Amsterdamse Waterleidingduinen (AWD)" oninput="updateRouteAdvice()">
+            </div>
+            <div class="field-group">
+              <label for="route-wanneer" class="field-label">3. Wanneer?</label>
+              <input type="text" id="route-wanneer" class="input-ctrl" value="2026-12-25 · Middag" oninput="updateRouteAdvice()">
+            </div>
+          </div>
+
+          <div class="well" style="margin-top: var(--space-md); background: var(--surface-container-low);">
+            <span class="data-label">Licht- &amp; Compositietip voor onderweg</span>
+            <p id="route-composition-tip" style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">—</p>
+          </div>
+        </div>
+
+        <div class="route-advice-box">
+          <div class="well">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <h3 id="route-advice-title">Advies op maat</h3>
+              <span class="status-chip chip-cyan" id="route-advice-weather-chip">—</span>
+            </div>
+            <p id="route-advice-summary" style="color: var(--on-surface-variant); margin-bottom: var(--space-md);"></p>
+
+            <span class="data-label">Aanbevolen uit jouw uitrusting</span>
+            <div id="route-recommended-chips" class="chip-row" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);"></div>
+
+            <span class="data-label">Praktische adviezen &amp; instellingen</span>
+            <ul id="route-advice-bullets" class="advice-list" style="margin-top: var(--space-sm);"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: DJI Mini 4 Pro Pre-Flight Checklist -->
+    <section id="drone-sectie" class="panel" aria-labelledby="drone-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="drone-heading">DJI Mini 4 Pro Pre-Flight Checklist &amp; Vlieglimieten</h2>
+          <p class="section-desc">Automatisch getoetst aan de weer- en koude-limieten voor een lichte sub-250g drone, inclusief luchtruim-, accu- en landingsregels.</p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="resetDroneChecklist()">Checklist resetten</button>
+      </div>
+
+      <div class="split-drone">
+        <div class="drone-verdict status-go" id="drone-verdict-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <h3 id="drone-verdict-title">Vliegstatus berekenen…</h3>
+            <span class="status-chip chip-sage" id="drone-verdict-badge">—</span>
+          </div>
+          <p id="drone-verdict-summary"></p>
+
+          <div class="telemetry-grid" style="margin-top: var(--space-xs);">
+            <div class="telemetry-cell">
+              <span class="data-label">Max. aanbevolen wind</span>
+              <span class="telemetry-num">38 km/u</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="data-label">Koude-drempel LiPo</span>
+              <span class="telemetry-num">&le; 8 &deg;C</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="data-label">Checklist gereed</span>
+              <span class="telemetry-num" id="drone-check-progress">0 / 7</span>
+            </div>
+          </div>
+
+          <div class="well" style="margin-top: var(--space-xs); font-size: 0.875rem; color: var(--on-surface-variant);">
+            <strong>Luchtruim &amp; Locatiecheck:</strong> Raadpleeg altijd de officiële luchtruimkaart van <strong>GoDrone (LVNL)</strong> of de <strong>DJI GEO-zones</strong> voor actuele CTR-gebieden, no-flyzones, spoorlijnen, natuurgebieden en menigten rond de gekozen locatie.
+          </div>
+        </div>
+
+        <div id="drone-checklist-container" class="checklist-stack"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Canon EOS 250D Gear Catalog & KALLAX Layout -->
+    <section id="catalogus-sectie" class="panel" aria-labelledby="catalogus-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="catalogus-heading">Canon EOS 250D Inventaris, Uitleenstatus &amp; KALLAX-indeling</h2>
+          <p class="section-desc">Volledige apparatuurlijst met uitleenregistratie, KALLAX 3D-print sleufmaten en 250D-naslag (inclusief vergelijking met Canon EOS 70D en foutcodes).</p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleAddGearForm()">
+          <i data-lucide="plus" aria-hidden="true"></i>
+          + Nieuw item toevoegen
+        </button>
+      </div>
+
+      <!-- Add Custom Gear Form -->
+      <div id="add-gear-drawer" class="well hidden-panel" style="margin-bottom: var(--space-lg);">
+        <div class="form-row">
+          <div class="field-group">
+            <label for="new-gear-name" class="field-label">Naam item</label>
+            <input type="text" id="new-gear-name" class="input-ctrl" placeholder="Bijv. Canon EF 50mm f/1.8 STM">
+          </div>
+          <div class="field-group">
+            <label for="new-gear-cat" class="field-label">Categorie</label>
+            <select id="new-gear-cat" class="select-ctrl">
+              <option value="Lenzen & Optiek">Lenzen &amp; Optiek</option>
+              <option value="Camera's & Drone">Camera's &amp; Drone</option>
+              <option value="Filters & Bescherming">Filters &amp; Bescherming</option>
+              <option value="Flitsers & Studio">Flitsers &amp; Studio</option>
+              <option value="Statieven">Statieven</option>
+              <option value="Accessoires & 3D-prints">Accessoires &amp; 3D-prints</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="new-gear-specs" class="field-label">Specs / KALLAX maat</label>
+            <input type="text" id="new-gear-specs" class="input-ctrl" placeholder="Bijv. Ø 68 mm × 39 mm · 49mm filter">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addNewGearItem()">Opslaan in inventaris</button>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="field-group catalog-search-wrap">
+          <label for="catalog-search" class="field-label">Zoek in uitrusting</label>
+          <input type="search" id="catalog-search" class="input-ctrl" placeholder="Zoek bijv. JJC RI-9, 58mm, 75-300mm, KALLAX, tussenringen…" oninput="renderGearCatalog()">
+        </div>
+        <div class="chip-row" id="catalog-category-pills">
+          <button type="button" class="filter-pill is-active" onclick="setCatalogFilter('Alles')">Alles</button>
+          <button type="button" class="filter-pill" onclick="setCatalogFilter(`Camera's & Drone`)">Camera's &amp; Drone</button>
+          <button type="button" class="filter-pill" onclick="setCatalogFilter('Lenzen & Optiek')">Lenzen &amp; Optiek</button>
+          <button type="button" class="filter-pill" onclick="setCatalogFilter('Filters & Bescherming')">Filters &amp; Bescherming</button>
+          <button type="button" class="filter-pill" onclick="setCatalogFilter('Flitsers & Studio')">Flitsers &amp; Studio</button>
+          <button type="button" class="filter-pill" onclick="setCatalogFilter('Statieven')">Statieven</button>
+          <button type="button" class="filter-pill" onclick="setCatalogFilter('Accessoires & 3D-prints')">Accessoires &amp; 3D-prints</button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+
+      <!-- KALLAX Schematic & Canon 250D Reference -->
+      <div class="ref-grid">
+        <div class="well">
+          <h3 style="margin-bottom: var(--space-xs);">KALLAX Lade: 3 &times; 2 Modulaire Tegelindeling</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">3D-geprinte vlinderverbindingen (butterfly keys) met +2–3 mm diameter-speling, +10–12 mm lengte voor doppen en halfronde vingeruitsparingen.</p>
+          <svg class="kallax-svg" viewBox="0 0 600 245" role="img" aria-label="KALLAX 6-tegels schema met lenssleuven en 58mm filterrail">
+            <rect x="4" y="4" width="592" height="237" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Tile 1 -->
+            <rect x="14" y="14" width="182" height="102" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="24" y="34" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TEGEL 1 · Ø 74 × 135 mm</text>
+            <text x="24" y="54" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">Canon EF 75-300mm</text>
+            <text x="24" y="72" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">190 mm uitgezoomd / 200 mm kap</text>
+            <rect x="24" y="84" width="162" height="20" rx="10" fill="var(--background)" stroke="var(--outline)"/>
+
+            <!-- Tile 2 -->
+            <rect x="209" y="14" width="182" height="102" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="219" y="34" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TEGEL 2 · Ø 73 × 120 mm</text>
+            <text x="219" y="54" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">Canon EF-S 55-250mm IS</text>
+            <text x="219" y="72" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">Of Canon EF 28-90mm zilver</text>
+            <rect x="219" y="84" width="144" height="20" rx="10" fill="var(--background)" stroke="var(--outline)"/>
+
+            <!-- Tile 3 -->
+            <rect x="404" y="14" width="182" height="102" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="414" y="34" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TEGEL 3 · 82 + 48 = 130 mm</text>
+            <text x="414" y="54" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">18-55mm + 2x Teleplus</text>
+            <text x="414" y="72" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">Ø 72 mm + Ø 71 mm in één sleuf</text>
+            <rect x="414" y="84" width="102" height="20" rx="10" fill="var(--background)" stroke="var(--outline)"/>
+            <rect x="520" y="84" width="54" height="20" rx="10" fill="var(--background)" stroke="var(--tertiary)"/>
+
+            <!-- Tile 4 -->
+            <rect x="14" y="128" width="182" height="102" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="24" y="148" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TEGEL 4 · Ø 70 × 82 mm</text>
+            <text x="24" y="168" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">Canon EF 28-80mm</text>
+            <text x="24" y="186" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">+ 0.45x Super Wide Angle</text>
+            <rect x="24" y="198" width="102" height="20" rx="10" fill="var(--background)" stroke="var(--outline)"/>
+            <rect x="132" y="198" width="52" height="20" rx="10" fill="var(--background)" stroke="var(--outline)"/>
+
+            <!-- Tile 5 -->
+            <rect x="209" y="128" width="182" height="102" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="219" y="148" fill="var(--warning)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TEGEL 5 · Ø 68 × 65 mm</text>
+            <text x="219" y="168" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">Macro Tussenringen</text>
+            <text x="219" y="186" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">13mm + 21mm + 31mm geklikt</text>
+            <rect x="219" y="198" width="84" height="20" rx="10" fill="var(--background)" stroke="var(--warning)"/>
+
+            <!-- Tile 6 -->
+            <rect x="404" y="128" width="182" height="102" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="414" y="148" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TEGEL 6 · 70° V-GROEF RAIL</text>
+            <text x="414" y="168" fill="var(--on-surface)" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600">6× 58mm Glasfilters</text>
+            <text x="414" y="186" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">+ Bahtinov / Bokeh / Zon</text>
+            <circle cx="428" cy="208" r="9" fill="var(--background)" stroke="var(--primary)"/>
+            <circle cx="452" cy="208" r="9" fill="var(--background)" stroke="var(--primary)"/>
+            <circle cx="476" cy="208" r="9" fill="var(--background)" stroke="var(--data-3)"/>
+            <circle cx="500" cy="208" r="9" fill="var(--background)" stroke="var(--data-3)"/>
+            <circle cx="524" cy="208" r="9" fill="var(--background)" stroke="var(--data-4)"/>
+            <circle cx="548" cy="208" r="9" fill="var(--background)" stroke="var(--data-4)"/>
+          </svg>
+        </div>
+
+        <div class="well">
+          <h3 style="margin-bottom: var(--space-xs);">Canon EOS 250D vs. EOS 70D &amp; Foutcodes</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">Beide gebruiken EF/EF-S lenzen (1,6x APS-C cropfactor). Belangrijkste praktijkverschillen en snelle veldoplossingen:</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Eigenschap</th>
+                  <th>EOS 250D (Jouw body)</th>
+                  <th>EOS 70D</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sensor &amp; Video</td>
+                  <td class="mono-val" style="color: var(--tertiary);">24,1 MP · DIGIC 8 · 4K</td>
+                  <td class="mono-val">20,2 MP · DIGIC 5+ · FHD</td>
+                </tr>
+                <tr>
+                  <td>Gewicht &amp; Bouw</td>
+                  <td class="mono-val">449 g · Compact</td>
+                  <td class="mono-val">755 g · Spatwaterdicht</td>
+                </tr>
+                <tr>
+                  <td>Burst &amp; Sluitertijd</td>
+                  <td class="mono-val">5 fps · max 1/4000s</td>
+                  <td class="mono-val" style="color: var(--primary);">7 fps · max 1/8000s</td>
+                </tr>
+                <tr>
+                  <td>Err 01 / Err 02</td>
+                  <td colspan="2" style="color: var(--on-surface-variant);"><strong>Err 01:</strong> Reinig lenscontactpunten. <strong>Err 02/04:</strong> SD-kaart herplaatsen of formatteren.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Frisiania Photography Archief (2016–2026) · Synology NAS /web/fotoset/ compatibel · 32 standaarditems &amp; JJC RI-9 regenbescherming</span>
+      <span>Weermodel: Open-Meteo compatibele lokale prognose · Luchtruim: GoDrone (LVNL) &amp; DJI GEO · Fototips: Cameranu, Dronewatch &amp; Kijk &amp; Zie</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backtick literals for syntax safety)
+    // =========================================================================
+    const DEFAULT_GEAR = [
+      { id: `cam-250d`, name: `Canon EOS 250D`, category: `Camera's & Drone`, specs: `24,1 MP APS-C · DIGIC 8 · 4K · 449 g`, notes: `Met witte beschermende siliconen bodycase, Wi-Fi & Bluetooth.`, loanedTo: `` },
+      { id: `cam-gopro9`, name: `GoPro Hero 9 Black`, category: `Camera's & Drone`, specs: `Actioncam · Waterdicht · HyperSmooth`, notes: `Ideaal aan boord of in natte omstandigheden naast de 250D.`, loanedTo: `` },
+      { id: `drone-mini4pro`, name: `DJI Mini 4 Pro`, category: `Camera's & Drone`, specs: `< 249 g · C0 · 4K HDR · Max ~38 km/u`, notes: `Pre-flight check op wind op hoogte, GoDrone-luchtruim en accu-temperatuur.`, loanedTo: `` },
+
+      { id: `scope-konuspot80`, name: `Konuspot-80 (20-60x80) Spotting Scope`, category: `Lenzen & Optiek`, specs: `20-60×80 · T2- & smartphone-adapter`, notes: `Inclusief koffer & tafelstatief. Gebruik RS-60E3 + driepootstatief voor maan en vogels.`, loanedTo: `` },
+      { id: `lens-55-250`, name: `Canon EF-S 55-250mm f/4-5.6 IS`, category: `Lenzen & Optiek`, specs: `58mm filter · KALLAX Ø 73 × 120 mm`, notes: `Telezoom met Image Stabilizer; past met Canon ET-63 zonnekap.`, loanedTo: `` },
+      { id: `lens-75-300`, name: `Canon EF 75-300mm f/4-5.6`, category: `Lenzen & Optiek`, specs: `58mm filter · KALLAX Ø 74 × 135 mm`, notes: `190 mm uitgezoomd / 200 mm met omgekeerde ET-60 zonnekap.`, loanedTo: `` },
+      { id: `lens-28-90`, name: `Canon EF 28-90mm (zilver)`, category: `Lenzen & Optiek`, specs: `58mm filter · Standaard zoom`, notes: `Zilveren uitvoering, past in KALLAX reserveruimte of naast 55-250mm.`, loanedTo: `` },
+      { id: `lens-28-80`, name: `Canon EF 28-80mm`, category: `Lenzen & Optiek`, specs: `58mm filter · KALLAX Ø 70 × 82 mm`, notes: `Compacte standaardzoom voor allround gebruik.`, loanedTo: `` },
+      { id: `lens-18-55`, name: `Canon EF-S 18-55mm f/3.5-5.6`, category: `Lenzen & Optiek`, specs: `58mm filter · KALLAX Ø 72 × 82 mm`, notes: `Standaard kitlens; samen met 2x Teleplus 130 mm lang op Tegel 3.`, loanedTo: `` },
+      { id: `opt-teleplus`, name: `C-AF 2x II Teleplus`, category: `Lenzen & Optiek`, specs: `2× brandpunt · KALLAX Ø 71 × 48 mm`, notes: `Verdubbelt de brandpuntsafstand van EF-lenzen.`, loanedTo: `` },
+      { id: `opt-macro-tubes`, name: `Macro-tussenringenset (13 / 21 / 31mm C-AF)`, category: `Lenzen & Optiek`, specs: `65 mm totaal · KALLAX Ø 68 × 65 mm`, notes: `Elektronische contactpunten voor behoud van AF en diafragma.`, loanedTo: `` },
+      { id: `opt-wide-045`, name: `0.45x Super Wide Angle Lens (58mm)`, category: `Lenzen & Optiek`, specs: `58mm schroefdraad · Groothoek voorzet`, notes: `Schroeft direct op de 58mm filterdraad van een lens.`, loanedTo: `` },
+
+      { id: `prot-jjc-ri9`, name: `JJC RI-9 Camera Regenhoes`, category: `Filters & Bescherming`, specs: `Regenbescherming · EOS 250D + telelens`, notes: `Beschermt camera en objectief tegen regen, opspattend water en sneeuw. Auto-aangevinkt bij neerslag.`, loanedTo: `` },
+      { id: `flt-cpl-58`, name: `Circulair Polarisatiefilter (CPL) 58mm`, category: `Filters & Bescherming`, specs: `58mm · 70° V-groef rail`, notes: `Neemt schittering op water/glas weg en maakt luchten dieper blauw.`, loanedTo: `` },
+      { id: `flt-nd-58`, name: `2x Grijsfilter (ND-filter) 58mm`, category: `Filters & Bescherming`, specs: `58mm · 70° V-groef rail`, notes: `Houdt licht tegen voor langere sluitertijden bij daglicht en stromend water.`, loanedTo: `` },
+      { id: `flt-color-58`, name: `2x Kleur-/effectfilter (rood/magenta) 58mm`, category: `Filters & Bescherming`, specs: `58mm · 70° V-groef rail`, notes: `Voor extra contrast of creatieve kleurtinten.`, loanedTo: `` },
+      { id: `flt-uv-58`, name: `UV- / Beschermfilter 58mm`, category: `Filters & Bescherming`, specs: `58mm · 70° V-groef rail`, notes: `Helder glas ter bescherming van de frontlens tegen stof en spatjes.`, loanedTo: `` },
+      { id: `flt-hoods`, name: `Zonnekappenset (ET-63, ET-60 & rubber)`, category: `Filters & Bescherming`, specs: `55-250mm / 75-300mm / 58mm groothoek`, notes: `Vermindert strooilicht en beschermt tegen lichte druppels.`, loanedTo: `` },
+
+      { id: `stu-speedlite`, name: `Canon Speedlite 270EX II`, category: `Flitsers & Studio`, specs: `Compacte opzetflitser · E-TTL II`, notes: `Handig voor invulflits binnen en portret.`, loanedTo: `` },
+      { id: `stu-lighttent`, name: `Fototent / Light Tent set`, category: `Flitsers & Studio`, specs: `Productfotografie · incl. achtergronddoeken`, notes: `Egaliseert licht bij studio- en productopnames.`, loanedTo: `` },
+      { id: `stu-spots`, name: `2x Studio-spots met slimme lampen`, category: `Flitsers & Studio`, specs: `Ministandjes · LED slimme lampen`, notes: `Vervangt hete halogeenlampen; kleurtemperatuur instelbaar.`, loanedTo: `` },
+      { id: `stu-bracket`, name: `Camerastatief / tafelbeugel (studio)`, category: `Flitsers & Studio`, specs: `Tafelbevestiging voor fototent`, notes: `Stabiele positie voor productreeksen.`, loanedTo: `` },
+
+      { id: `tri-tripod`, name: `Reis-/foto-driepootstatief incl. kop`, category: `Statieven`, specs: `Driepoot · Astro, macro & scope`, notes: `Essentieel bij lange sluitertijden, ND-filters en Konuspot-80.`, loanedTo: `` },
+      { id: `tri-monopod`, name: `XS Series Monopod`, category: `Statieven`, specs: `Eenpootstatief · schuimstof handvat`, notes: `Snelle steun bij vogels en wandeltochten.`, loanedTo: `` },
+      { id: `tri-gorillapod`, name: `Flexibel mini-statief (GorillaPod-type)`, category: `Statieven`, specs: `Buigbare poten · Laag kikkerperspectief`, notes: `Klemt om relingen, takken of rotsen.`, loanedTo: `` },
+      { id: `tri-table`, name: `Tafelstatief (metalen/goudkleurig)`, category: `Statieven`, specs: `Compact uitklapbaar`, notes: `Voor tafelwerk en lichte camera-opstelling.`, loanedTo: `` },
+
+      { id: `acc-rs60e3`, name: `Canon RS-60E3 bedrade ontspanner`, category: `Accessoires & 3D-prints`, specs: `2,5 mm jack · Trillingsvrij`, notes: `Onmisbaar bij nachtfoto's, sterrensporen en Konuspot-80.`, loanedTo: `` },
+      { id: `acc-lensball`, name: `Fotografie kristallen bollen (lensballen)`, category: `Accessoires & 3D-prints`, specs: `Met standaards · Creatieve reflectie`, notes: `Pas op bij felle zon (brandpuntwerking) en gebruik klein diafragma/scherpstelvlak.`, loanedTo: `` },
+      { id: `acc-bahtinov`, name: `Bahtinov-masker (3D-geprint, 58mm)`, category: `Accessoires & 3D-prints`, specs: `58mm frontklem · Astro scherpstellen`, notes: `Geeft drie diffractiestrepen op heldere ster voor exacte focus.`, loanedTo: `` },
+      { id: `acc-bokeh`, name: `Bokeh-maskerset (3D-geprint, 58mm)`, category: `Accessoires & 3D-prints`, specs: `Hartje, ster, hondenpoot, dennenboom, envelop`, notes: `Av-stand laagste f-getal, 100-200mm zoom en +1/+2 stops compensatie.`, loanedTo: `` },
+      { id: `acc-solar`, name: `Zonnefilterhouder 58mm (3D-geprint)`, category: `Accessoires & 3D-prints`, specs: `58mm frame · ISO 12312-2 vereist`, notes: `Alleen gebruiken met gecertificeerde ISO 12312-2 zonnefilterfolie.`, loanedTo: `` },
+      { id: `acc-bag`, name: `Camerarugzak (zwart met rode vakken)`, category: `Accessoires & 3D-prints`, specs: `Flexibele vakindeling`, notes: `Hoofdtas voor body, lenzen en JJC RI-9 regenhoes.`, loanedTo: `` }
+    ];
+
+    const DEFAULT_PACKING_ITEMS = [
+      { id: `pack-jjc-ri9`, gearId: `prot-jjc-ri9`, name: `JJC RI-9 Camera Regenhoes`, desc: `Waterdichte regenhoes voor Canon EOS 250D + lens`, category: `Bescherming`, isRaincoat: true },
+      { id: `pack-250d`, gearId: `cam-250d`, name: `Canon EOS 250D + volle LP-E17 accu & SD-kaart`, desc: `Body met siliconen case`, category: `Camera` },
+      { id: `pack-18-55`, gearId: `lens-18-55`, name: `Canon EF-S 18-55mm f/3.5-5.6`, desc: `Allround groothoek/standaardlens`, category: `Optiek` },
+      { id: `pack-55-250`, gearId: `lens-55-250`, name: `Canon EF-S 55-250mm f/4-5.6 IS + ET-63`, desc: `Gestabiliseerde telezoom`, category: `Optiek` },
+      { id: `pack-75-300`, gearId: `lens-75-300`, name: `Canon EF 75-300mm f/4-5.6 + ET-60`, desc: `Extra bereik voor wildlife`, category: `Optiek` },
+      { id: `pack-mini4`, gearId: `drone-mini4pro`, name: `DJI Mini 4 Pro + controller + reserveaccu's`, desc: `Incl. reserve-propellers, kabels & landingsmat`, category: `Drone` },
+      { id: `pack-gopro`, gearId: `cam-gopro9`, name: `GoPro Hero 9 Black`, desc: `Voor actie en natte omstandigheden`, category: `Camera` },
+      { id: `pack-scope`, gearId: `scope-konuspot80`, name: `Konuspot-80 Spotting Scope + T2/phone adapter`, desc: `Digiscoping voor vogels & maan`, category: `Optiek` },
+      { id: `pack-cpl`, gearId: `flt-cpl-58`, name: `Circulair Polarisatiefilter (CPL) 58mm`, desc: `Tegen reflecties op water en blad`, category: `Filters` },
+      { id: `pack-nd`, gearId: `flt-nd-58`, name: `Grijsfilter (ND) 58mm`, desc: `Voor lange sluitertijden bij daglicht`, category: `Filters` },
+      { id: `pack-tripod`, gearId: `tri-tripod`, name: `Reis-/foto-driepootstatief`, desc: `Stabiele basis bij lange sluitertijden`, category: `Statief` },
+      { id: `pack-rs60e3`, gearId: `acc-rs60e3`, name: `Canon RS-60E3 bedrade ontspanner`, desc: `Trillingsvrij afdrukken`, category: `Accessoires` },
+      { id: `pack-macro`, gearId: `opt-macro-tubes`, name: `Macro-tussenringen (13 / 21 / 31mm)`, desc: `Close-up met AF & diafragmabehoud`, category: `Optiek` },
+      { id: `pack-bahtinov`, gearId: `acc-bahtinov`, name: `Bahtinov-masker (3D-geprint 58mm)`, desc: `Nauwkeurig scherpstellen op sterren`, category: `Creatief` },
+      { id: `pack-bokeh`, gearId: `acc-bokeh`, name: `Bokeh-maskerset + Lensballen`, desc: `Creatieve lichtvormpjes & reflecties`, category: `Creatief` },
+      { id: `pack-bag`, gearId: `acc-bag`, name: `Camerarugzak + microvezeldoek & blaasbalgje`, desc: `Schoonhouden van frontlens en drone-motoren`, category: `Basis` }
+    ];
+
+    const DRONE_CHECKLIST_ITEMS = [
+      { id: `dc-airspace`, title: `Luchtruim & GoDrone (LVNL) gecontroleerd`, detail: `Geen CTR-conflict, no-flyzone, spoorlijn, hoogspanningsmast of drukke menigte.` },
+      { id: `dc-weather`, title: `Wind op hoogte & vlagen beoordeeld`, detail: `Op 30–100m waait het harder dan op grondniveau; niet te snel yaw-draaien in stevige wind.` },
+      { id: `dc-cold`, title: `Acclimatisatie & accu-temperatuur gecheckt`, detail: `Bij <= 8°C: drone laten acclimatiseren, 1 min laag hoveren en telefoon-LiPo in gaten houden.` },
+      { id: `dc-props`, title: `Propellers, gimbal & ijs-/dauwcheck gedaan`, detail: `Geen rijp of vocht op lens/propellers; na vlucht zand en stof wegblazen met blaasbalgje.` },
+      { id: `dc-pad`, title: `Stevige opstijg- en landingsplek gekozen`, detail: `Gebruik landingsmat bij gras, zand of sneeuw; resoluut opstijgen naar 1–2m en landen in één beweging.` },
+      { id: `dc-gps`, title: `GPS / Galileo satellieten, KP-index & Homepoint OK`, detail: `Wacht op stevige satellite lock en bevestig Homepoint vóór wegvliegen.` },
+      { id: `dc-vlos`, title: `Vrij zicht (VLOS) & Sport Mode paraat`, detail: `Bij onverwacht afdrijven door wind: schakel over naar Sport Mode en verlaag de vlieghoogte.` }
+    ];
+
+    const LOCATIONS_META = {
+      alkmaar: { label: `Alkmaar (Noord-Holland)`, baseTemp: 5, baseWind: 18, baseRain: 0.4, baseProb: 45, clouds: 65, kp: 2.3 },
+      awd: { label: `Amsterdamse Waterleidingduinen (AWD)`, baseTemp: 5, baseWind: 21, baseRain: 0.8, baseProb: 55, clouds: 70, kp: 2.4 },
+      friesland: { label: `Friesland / Sneekermeer`, baseTemp: 3, baseWind: 24, baseRain: 1.4, baseProb: 60, clouds: 75, kp: 2.6 },
+      texel: { label: `Texel / Waddeneiland`, baseTemp: 5, baseWind: 31, baseRain: 2.2, baseProb: 70, clouds: 80, kp: 2.5 },
+      rijn: { label: `De Rijn (Arnhem – Koblenz)`, baseTemp: 4, baseWind: 14, baseRain: 0.0, baseProb: 20, clouds: 45, kp: 2.1 },
+      veluwe: { label: `Veluwe / Posbank`, baseTemp: 2, baseWind: 12, baseRain: 0.0, baseProb: 15, clouds: 30, kp: 2.0 },
+      biesbosch: { label: `Biesbosch Nationaal Park`, baseTemp: 4, baseWind: 16, baseRain: 0.6, baseProb: 50, clouds: 60, kp: 2.2 }
+    };
+
+    // Deterministic winter forecast offsets per date offset (0..14 days from 2026-12-25)
+    // Dec 25: dry & crisp; Dec 26: showers; Dec 27: windy/dry; Dec 28: heavy rain; Dec 29: clear/cold; etc.
+    const DATE_PATTERNS = [
+      { rainMult: 0.0, probShift: -30, windAdd: -4, tempAdd: -1, cloudAdd: -30, desc: `Frisse, droge winterdag` },
+      { rainMult: 1.6, probShift: 25, windAdd: 6, tempAdd: 1, cloudAdd: 18, desc: `Wisselvallig met regenbuien` },
+      { rainMult: 0.1, probShift: -20, windAdd: 12, tempAdd: 0, cloudAdd: -5, desc: `Vrij droog, stevige windvlagen` },
+      { rainMult: 2.8, probShift: 35, windAdd: 9, tempAdd: 2, cloudAdd: 22, desc: `Langdurige neerslag verwacht` },
+      { rainMult: 0.0, probShift: -40, windAdd: -6, tempAdd: -3, cloudAdd: -45, desc: `Heldere winterhemel` },
+      { rainMult: 1.1, probShift: 15, windAdd: 3, tempAdd: 0, cloudAdd: 10, desc: `Lichte buien mogelijk` },
+      { rainMult: 0.0, probShift: -25, windAdd: 0, tempAdd: -2, cloudAdd: -20, desc: `Droog met hoge bewolking` }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      weather: {
+        location: `alkmaar`,
+        date: `2026-12-25`,
+        timeslot: `middag`,
+        scenario: `auto`,
+        precipMm: 0.0,
+        precipProb: 15,
+        windKmh: 18,
+        gustKmh: 27,
+        tempC: 4,
+        cloudsPct: 35,
+        kpIndex: 2.3
+      },
+      packingChecked: {},
+      customPackingItems: [],
+      raincoatManualOverride: null,
+      droneChecks: {},
+      gearLoaned: {},
+      customGear: [],
+      catalogFilter: `Alles`,
+      routeWat: `Natuur & Vogels met spotting scope`,
+      routeWaar: `Alkmaar (Noord-Holland)`,
+      routeWanneer: `2026-12-25 · Middag`
+    };
+
+    let bannerTimeout = null;
+    let lastRecommendedGearIds = [];
+
+    // =========================================================================
+    // PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.weather) appState.weather = Object.assign({}, appState.weather, saved.weather);
+            if (saved.packingChecked) appState.packingChecked = saved.packingChecked;
+            if (Array.isArray(saved.customPackingItems)) appState.customPackingItems = saved.customPackingItems;
+            if (saved.raincoatManualOverride !== undefined) appState.raincoatManualOverride = saved.raincoatManualOverride;
+            if (saved.droneChecks) appState.droneChecks = saved.droneChecks;
+            if (saved.gearLoaned) appState.gearLoaned = saved.gearLoaned;
+            if (Array.isArray(saved.customGear)) appState.customGear = saved.customGear;
+            if (saved.catalogFilter) appState.catalogFilter = saved.catalogFilter;
+            if (saved.routeWat) appState.routeWat = saved.routeWat;
+            if (saved.routeWaar) appState.routeWaar = saved.routeWaar;
+            if (saved.routeWanneer) appState.routeWanneer = saved.routeWanneer;
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors gracefully
+      }
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getAllGear() {
+      return DEFAULT_GEAR.concat(appState.customGear || []).map(function (item) {
+        const loanedTo = (appState.gearLoaned && appState.gearLoaned[item.id]) ? appState.gearLoaned[item.id] : ``;
+        return Object.assign({}, item, { loanedTo: loanedTo });
+      });
+    }
+
+    function getAllPackingItems() {
+      return DEFAULT_PACKING_ITEMS.concat(appState.customPackingItems || []);
+    }
+
+    function isRainExpected() {
+      return appState.weather.precipMm >= 0.2 || appState.weather.precipProb >= 40;
+    }
+
+    function formatDateNl(isoDate) {
+      if (!isoDate) return `25 dec 2026`;
+      const parts = isoDate.split(`-`);
+      if (parts.length !== 3) return isoDate;
+      const months = [`jan`, `feb`, `mrt`, `apr`, `mei`, `jun`, `jul`, `aug`, `sep`, `okt`, `nov`, `dec`];
+      const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+      return `${parseInt(parts[2], 10)} ${months[mIdx]} ${parts[0]}`;
+    }
+
+    function addDaysIso(baseIso, offsetDays) {
+      const parts = baseIso.split(`-`).map(function (n) { return parseInt(n, 10); });
+      const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + offsetDays));
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, `0`);
+      const day = String(d.getUTCDate()).padStart(2, `0`);
+      return `${y}-${m}-${day}`;
+    }
+
+    function dayIndexFromBase(isoDate) {
+      const base = Date.UTC(2026, 11, 25);
+      const parts = (isoDate || `2026-12-25`).split(`-`).map(function (n) { return parseInt(n, 10); });
+      if (parts.length !== 3 || isNaN(parts[0])) return 0;
+      const target = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      const diff = Math.round((target - base) / 86400000);
+      return Math.max(0, diff);
+    }
+
+    function computeForecastFor(locKey, isoDate, timeslot) {
+      const loc = LOCATIONS_META[locKey] || LOCATIONS_META.alkmaar;
+      const idx = dayIndexFromBase(isoDate);
+      const pat = DATE_PATTERNS[idx % DATE_PATTERNS.length];
+
+      let precipMm = Math.max(0, Number((loc.baseRain * pat.rainMult).toFixed(1)));
+      if (pat.rainMult > 0 && precipMm === 0) precipMm = Number((0.4 * pat.rainMult).toFixed(1));
+      if (pat.rainMult === 0) precipMm = 0.0;
+
+      let precipProb = Math.max(5, Math.min(95, loc.baseProb + pat.probShift));
+      if (precipMm >= 0.2 && precipProb < 50) precipProb = 55;
+      if (precipMm === 0 && precipProb >= 40) precipProb = 25;
+
+      let windKmh = Math.max(4, loc.baseWind + pat.windAdd);
+      let tempC = loc.baseTemp + pat.tempAdd;
+      let cloudsPct = Math.max(5, Math.min(100, loc.clouds + pat.cloudAdd));
+
+      if (timeslot === `ochtend` || timeslot === `nacht`) {
+        tempC -= 3;
+        windKmh = Math.max(4, windKmh - 2);
+      } else if (timeslot === `goud`) {
+        tempC -= 1;
+      }
+
+      const gustKmh = Math.round(windKmh * 1.45);
+      return {
+        precipMm: precipMm,
+        precipProb: precipProb,
+        windKmh: windKmh,
+        gustKmh: gustKmh,
+        tempC: tempC,
+        cloudsPct: cloudsPct,
+        kpIndex: loc.kp,
+        desc: pat.desc
+      };
+    }
+
+    function showBanner(msg, type) {
+      const banner = document.getElementById(`global-status-banner`);
+      const text = document.getElementById(`global-status-text`);
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.className = `inline-banner is-visible is-${type || `info`}`;
+      if (bannerTimeout) clearTimeout(bannerTimeout);
+      bannerTimeout = setTimeout(function () {
+        banner.classList.remove(`is-visible`);
+      }, 5000);
+    }
+
+    function dismissBanner() {
+      const banner = document.getElementById(`global-status-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+    }
+
+    // =========================================================================
+    // WEATHER & JJC RI-9 RAINCOAT ENGINE
+    // =========================================================================
+    function syncWeatherInputsToUI() {
+      const w = appState.weather;
+      const locEl = document.getElementById(`weather-location`);
+      const dateEl = document.getElementById(`weather-date`);
+      const slotEl = document.getElementById(`weather-timeslot`);
+      const sMm = document.getElementById(`slider-precip-mm`);
+      const sProb = document.getElementById(`slider-precip-prob`);
+      const sWind = document.getElementById(`slider-wind`);
+      const sTemp = document.getElementById(`slider-temp`);
+
+      if (locEl) locEl.value = w.location;
+      if (dateEl) dateEl.value = w.date;
+      if (slotEl) slotEl.value = w.timeslot;
+      if (sMm) sMm.value = w.precipMm;
+      if (sProb) sProb.value = w.precipProb;
+      if (sWind) sWind.value = w.windKmh;
+      if (sTemp) sTemp.value = w.tempC;
+
+      const vMm = document.getElementById(`val-precip-mm`);
+      const vProb = document.getElementById(`val-precip-prob`);
+      const vWind = document.getElementById(`val-wind`);
+      const vTemp = document.getElementById(`val-temp`);
+      if (vMm) vMm.textContent = `${Number(w.precipMm).toFixed(1)} mm`;
+      if (vProb) vProb.textContent = `${w.precipProb}%`;
+      if (vWind) vWind.textContent = `${w.windKmh} km/u`;
+      if (vTemp) vTemp.textContent = `${w.tempC} °C`;
+
+      [`auto`, `rain`, `wind`, `clear`].forEach(function (id) {
+        const btn = document.getElementById(`scen-${id}`);
+        if (btn) btn.classList.toggle(`is-active`, w.scenario === id);
+      });
+    }
+
+    function applyRaincoatAutomation(triggerBanner) {
+      const rain = isRainExpected();
+      if (rain) {
+        appState.packingChecked[`pack-jjc-ri9`] = true;
+        if (triggerBanner) {
+          showBanner(`Neerslag verwacht (${appState.weather.precipMm.toFixed(1)} mm · ${appState.weather.precipProb}%) — JJC RI-9 Camera Regenhoes is automatisch aangevinkt op je paklijst.`, `success`);
+        }
+      } else {
+        if (appState.raincoatManualOverride !== true) {
+          appState.packingChecked[`pack-jjc-ri9`] = false;
+        }
+      }
+    }
+
+    function onWeatherInputChange() {
+      const locEl = document.getElementById(`weather-location`);
+      const dateEl = document.getElementById(`weather-date`);
+      const slotEl = document.getElementById(`weather-timeslot`);
+      if (locEl) appState.weather.location = locEl.value;
+      if (dateEl && dateEl.value) appState.weather.date = dateEl.value;
+      if (slotEl) appState.weather.timeslot = slotEl.value;
+
+      appState.weather.scenario = `auto`;
+      const fc = computeForecastFor(appState.weather.location, appState.weather.date, appState.weather.timeslot);
+      appState.weather.precipMm = fc.precipMm;
+      appState.weather.precipProb = fc.precipProb;
+      appState.weather.windKmh = fc.windKmh;
+      appState.weather.gustKmh = fc.gustKmh;
+      appState.weather.tempC = fc.tempC;
+      appState.weather.cloudsPct = fc.cloudsPct;
+      appState.weather.kpIndex = fc.kpIndex;
+
+      // Sync location & date to Route Advisor
+      const locMeta = LOCATIONS_META[appState.weather.location];
+      const slotLabels = { ochtend: `Ochtend`, middag: `Middag`, goud: `Gouden uur`, nacht: `Nacht / Astro` };
+      appState.routeWaar = locMeta ? locMeta.label : appState.weather.location;
+      appState.routeWanneer = `${appState.weather.date} · ${slotLabels[appState.weather.timeslot] || `Middag`}`;
+      const rw = document.getElementById(`route-waar`);
+      const rwn = document.getElementById(`route-wanneer`);
+      if (rw) rw.value = appState.routeWaar;
+      if (rwn) rwn.value = appState.routeWanneer;
+
+      applyRaincoatAutomation(true);
+      syncWeatherInputsToUI();
+      renderAll();
+      saveAppState();
+    }
+
+    function fetchLocationWeatherForecast() {
+      onWeatherInputChange();
+      const locMeta = LOCATIONS_META[appState.weather.location];
+      const locName = locMeta ? locMeta.label : appState.weather.location;
+      const rain = isRainExpected();
+      if (!rain) {
+        showBanner(`Weerbericht voor ${locName} (${formatDateNl(appState.weather.date)}) bijgewerkt: droog weer, JJC RI-9 regenhoes niet vereist.`, `info`);
+      }
+    }
+
+    function applyWeatherScenario(scenario) {
+      appState.weather.scenario = scenario;
+      if (scenario === `auto`) {
+        onWeatherInputChange();
+        return;
+      }
+      if (scenario === `rain`) {
+        appState.weather.precipMm = 4.8;
+        appState.weather.precipProb = 85;
+        appState.weather.windKmh = 22;
+        appState.weather.gustKmh = 34;
+        appState.weather.tempC = 6;
+        appState.weather.cloudsPct = 92;
+      } else if (scenario === `wind`) {
+        appState.weather.precipMm = 0.0;
+        appState.weather.precipProb = 20;
+        appState.weather.windKmh = 44;
+        appState.weather.gustKmh = 62;
+        appState.weather.tempC = 5;
+        appState.weather.cloudsPct = 55;
+      } else if (scenario === `clear`) {
+        appState.weather.precipMm = 0.0;
+        appState.weather.precipProb = 5;
+        appState.weather.windKmh = 9;
+        appState.weather.gustKmh = 14;
+        appState.weather.tempC = 2;
+        appState.weather.cloudsPct = 10;
+      }
+      applyRaincoatAutomation(true);
+      syncWeatherInputsToUI();
+      renderAll();
+      saveAppState();
+    }
+
+    function onManualWeatherSlider() {
+      const sMm = document.getElementById(`slider-precip-mm`);
+      const sProb = document.getElementById(`slider-precip-prob`);
+      const sWind = document.getElementById(`slider-wind`);
+      const sTemp = document.getElementById(`slider-temp`);
+
+      appState.weather.scenario = `manual`;
+      if (sMm) appState.weather.precipMm = parseFloat(sMm.value) || 0;
+      if (sProb) appState.weather.precipProb = parseInt(sProb.value, 10) || 0;
+      if (sWind) {
+        appState.weather.windKmh = parseInt(sWind.value, 10) || 0;
+        appState.weather.gustKmh = Math.round(appState.weather.windKmh * 1.45);
+      }
+      if (sTemp) appState.weather.tempC = parseInt(sTemp.value, 10) || 0;
+
+      applyRaincoatAutomation(false);
+      syncWeatherInputsToUI();
+      renderAll();
+      saveAppState();
+    }
+
+    function selectChartDay(isoDate) {
+      const dateEl = document.getElementById(`weather-date`);
+      if (dateEl) dateEl.value = isoDate;
+      onWeatherInputChange();
+    }
+
+    function renderWeatherSection() {
+      const w = appState.weather;
+      const locMeta = LOCATIONS_META[w.location] || LOCATIONS_META.alkmaar;
+      const badge = document.getElementById(`weather-model-badge`);
+      if (badge) badge.textContent = `${locMeta.label.split(` (`)[0]} · ${formatDateNl(w.date)}`;
+
+      const rain = isRainExpected();
+      const advCard = document.getElementById(`raincoat-advisory-card`);
+      const advTitle = document.getElementById(`raincoat-title-text`);
+      const advChip = document.getElementById(`raincoat-status-chip`);
+      const advBody = document.getElementById(`raincoat-advisory-body`);
+
+      if (advCard && advTitle && advChip && advBody) {
+        advCard.classList.toggle(`is-rain-alert`, rain);
+        if (rain) {
+          advTitle.textContent = `Regen verwacht — neem de JJC RI-9 Camera Regenhoes mee!`;
+          advChip.className = `status-chip chip-sage`;
+          advChip.textContent = `Auto-aangevinkt op paklijst`;
+          advBody.textContent = `Prognose voor ${formatDateNl(w.date)} in ${locMeta.label}: ${w.precipMm.toFixed(1)} mm neerslag (${w.precipProb}% kans). De JJC RI-9 Regenhoes beschermt je Canon EOS 250D en zoomlens (zoals 55-250mm of 75-300mm) en is automatisch groen gemarkeerd op de paklijst.`;
+        } else {
+          advTitle.textContent = `Droog weer verwacht — JJC RI-9 Regenhoes niet vereist`;
+          advChip.className = `status-chip chip-neutral`;
+          advChip.textContent = `Droog (${w.precipProb}% kans)`;
+          advBody.textContent = `Prognose voor ${formatDateNl(w.date)} in ${locMeta.label}: ${w.precipMm.toFixed(1)} mm neerslag (${w.precipProb}% kans). Je kunt zonder regenhoes op pad; een zonnekap (ET-63/ET-60) en UV-filter bieden voldoende basisbescherming.`;
+        }
+      }
+
+      const tTemp = document.getElementById(`tel-temp`);
+      const tRain = document.getElementById(`tel-rain`);
+      const tProb = document.getElementById(`tel-prob`);
+      const tWind = document.getElementById(`tel-wind`);
+      const tClouds = document.getElementById(`tel-clouds`);
+      const tKp = document.getElementById(`tel-kp`);
+
+      if (tTemp) tTemp.textContent = `${w.tempC} °C`;
+      if (tRain) tRain.textContent = `${w.precipMm.toFixed(1)} mm`;
+      if (tProb) tProb.textContent = `${w.precipProb}%`;
+      if (tWind) tWind.textContent = `${w.windKmh} / ${w.gustKmh} km/u`;
+      if (tClouds) tClouds.textContent = `${w.cloudsPct}%`;
+      if (tKp) tKp.textContent = `KP ${w.kpIndex.toFixed(1)} · 08:48/16:32`;
+
+      render7DaySvg();
+    }
+
+    function render7DaySvg() {
+      const svg = document.getElementById(`forecast-svg`);
+      if (!svg) return;
+      const startIso = `2026-12-25`;
+      let html = ``;
+      const maxRainScale = 6.0;
+
+      for (let i = 0; i < 7; i++) {
+        const dIso = addDaysIso(startIso, i);
+        const fc = computeForecastFor(appState.weather.location, dIso, appState.weather.timeslot);
+        const x = 14 + i * 88;
+        const w = 78;
+        const isSelected = dIso === appState.weather.date;
+        const isRain = fc.precipMm >= 0.2 || fc.precipProb >= 40;
+        const barHeight = Math.min(82, Math.max(4, (fc.precipMm / maxRainScale) * 82));
+        const barY = 108 - barHeight;
+        const strokeColor = isSelected ? `var(--primary)` : (isRain ? `var(--tertiary)` : `var(--outline-variant)`);
+        const bgFill = isSelected ? `var(--surface-container-high)` : `var(--surface-container-low)`;
+        const rainFill = isRain ? `var(--tertiary)` : `var(--data-1)`;
+        const labelShort = formatDateNl(dIso).replace(` 2026`, ``).replace(` 2027`, ``);
+
+        html += `
+          <g class="day-bar-group" onclick="selectChartDay('${dIso}')">
+            <rect class="day-bar-bg" x="${x}" y="8" width="${w}" height="148" rx="6" fill="${bgFill}" stroke="${strokeColor}" stroke-width="${isSelected ? 1.5 : 1}"/>
+            <text x="${x + w / 2}" y="25" text-anchor="middle" fill="${isSelected ? `var(--primary)` : `var(--on-surface-variant)`}" font-family="Geist Mono, monospace" font-size="11" font-weight="600">${labelShort}</text>
+            <rect x="${x + 22}" y="${barY}" width="34" height="${barHeight}" rx="3" fill="${rainFill}" opacity="0.88"/>
+            <text x="${x + w / 2}" y="${Math.max(42, barY - 5)}" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="10">${fc.precipMm.toFixed(1)}mm</text>
+            <text x="${x + w / 2}" y="127" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">${fc.windKmh} km/u</text>
+            <text x="${x + w / 2}" y="144" text-anchor="middle" fill="${isRain ? `var(--tertiary)` : `var(--on-surface-variant)`}" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600">${isRain ? `JJC RI-9` : `${fc.tempC}°C`}</text>
+          </g>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // PACKING LIST
+    // =========================================================================
+    function togglePackingItem(itemId) {
+      const next = !appState.packingChecked[itemId];
+      appState.packingChecked[itemId] = next;
+      if (itemId === `pack-jjc-ri9`) {
+        appState.raincoatManualOverride = next;
+      }
+      renderAll();
+      saveAppState();
+    }
+
+    function applyPackingPreset(preset) {
+      const map = {
+        natuur: [`pack-250d`, `pack-55-250`, `pack-75-300`, `pack-scope`, `pack-cpl`, `pack-tripod`, `pack-rs60e3`, `pack-bag`],
+        drone: [`pack-mini4`, `pack-gopro`, `pack-250d`, `pack-18-55`, `pack-bag`],
+        astro: [`pack-250d`, `pack-18-55`, `pack-55-250`, `pack-tripod`, `pack-rs60e3`, `pack-bahtinov`, `pack-bag`]
+      };
+      const ids = map[preset] || [];
+      appState.packingChecked = {};
+      ids.forEach(function (id) { appState.packingChecked[id] = true; });
+      if (isRainExpected()) {
+        appState.packingChecked[`pack-jjc-ri9`] = true;
+      }
+      showBanner(`Paklijst-preset '${preset}' toegepast.`, `info`);
+      renderAll();
+      saveAppState();
+    }
+
+    function clearPackingChecks() {
+      appState.packingChecked = {};
+      appState.raincoatManualOverride = false;
+      if (isRainExpected()) {
+        appState.packingChecked[`pack-jjc-ri9`] = true;
+        showBanner(`Overige items uitgevinkt — JJC RI-9 blijft actief omdat regen wordt verwacht.`, `success`);
+      }
+      renderAll();
+      saveAppState();
+    }
+
+    function addCustomPackingItem() {
+      const inp = document.getElementById(`custom-pack-input`);
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) {
+        showBanner(`Typ eerst de naam van het item dat je wilt toevoegen.`, `warn`);
+        return;
+      }
+      const id = `pack-custom-${Date.now()}`;
+      appState.customPackingItems.push({
+        id: id,
+        gearId: ``,
+        name: val,
+        desc: `Eigen toegevoegd paklijst-item`,
+        category: `Eigen`
+      });
+      appState.packingChecked[id] = true;
+      inp.value = ``;
+      renderAll();
+      saveAppState();
+    }
+
+    function renderPackingList() {
+      const container = document.getElementById(`packing-list-container`);
+      if (!container) return;
+      const allItems = getAllPackingItems();
+      const gearMap = {};
+      getAllGear().forEach(function (g) { gearMap[g.id] = g; });
+
+      const rain = isRainExpected();
+      const loanedChecked = [];
+
+      let html = ``;
+      allItems.forEach(function (item) {
+        const isChecked = !!appState.packingChecked[item.id];
+        const isRaincoatAuto = item.isRaincoat && rain;
+        const gearObj = item.gearId ? gearMap[item.gearId] : null;
+        const loanedName = gearObj && gearObj.loanedTo ? gearObj.loanedTo : ``;
+        if (isChecked && loanedName) {
+          loanedChecked.push(`${item.name} (uitgeleend aan ${loanedName})`);
+        }
+
+        let cardCls = `pack-item`;
+        if (isRaincoatAuto) {
+          cardCls += ` raincoat-auto-active`;
+        } else if (isChecked) {
+          cardCls += ` is-checked`;
+        }
+
+        let badgeHtml = `<span class="status-chip chip-neutral">${item.category}</span>`;
+        if (isRaincoatAuto) {
+          badgeHtml = `<span class="status-chip chip-sage">Auto-aangevinkt · Regen (${appState.weather.precipMm.toFixed(1)} mm)</span>`;
+        } else if (loanedName) {
+          badgeHtml = `<span class="status-chip chip-amber">Uitgeleend: ${loanedName}</span>`;
+        }
+
+        html += `
+          <label class="${cardCls}">
+            <input type="checkbox" class="pack-checkbox" ${isChecked ? `checked` : ``} onchange="togglePackingItem('${item.id}')">
+            <div class="pack-meta">
+              <div class="pack-title-row">
+                <span class="pack-title">${item.name}</span>
+                ${badgeHtml}
+              </div>
+              <span class="pack-sub">${isRaincoatAuto ? `Verwachte regen (${appState.weather.precipProb}% kans) — beschermt Canon EOS 250D + lens.` : item.desc}</span>
+            </div>
+          </label>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      const warnBox = document.getElementById(`packing-loan-warning`);
+      const warnText = document.getElementById(`packing-loan-text`);
+      if (warnBox && warnText) {
+        if (loanedChecked.length > 0) {
+          warnBox.classList.add(`is-visible`);
+          warnText.textContent = `Let op — op je paklijst staan uitgeleende items: ${loanedChecked.join(`, `)}.`;
+        } else {
+          warnBox.classList.remove(`is-visible`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE ROUTE & SHOOT ADVISOR
+    // =========================================================================
+    function selectShootPreset(btn) {
+      const text = (btn && btn.dataset && btn.dataset.preset) ? btn.dataset.preset : ``;
+      const watInput = document.getElementById(`route-wat`);
+      if (watInput) watInput.value = text;
+      appState.routeWat = text;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        Array.from(parent.querySelectorAll(`.filter-pill`)).forEach(function (el) {
+          el.classList.remove(`is-active`);
+        });
+      }
+      if (btn) btn.classList.add(`is-active`);
+      updateRouteAdvice();
+      saveAppState();
+    }
+
+    function updateRouteAdvice() {
+      const watEl = document.getElementById(`route-wat`);
+      const waarEl = document.getElementById(`route-waar`);
+      const wanneerEl = document.getElementById(`route-wanneer`);
+
+      const wat = watEl ? watEl.value.trim() : appState.routeWat;
+      const waar = waarEl ? waarEl.value.trim() : appState.routeWaar;
+      const wanneer = wanneerEl ? wanneerEl.value.trim() : appState.routeWanneer;
+
+      appState.routeWat = wat;
+      appState.routeWaar = waar;
+      appState.routeWanneer = wanneer;
+
+      const q = `${wat} ${waar} ${wanneer}`.toLowerCase();
+      const w = appState.weather;
+      const rain = isRainExpected();
+
+      let title = `Allround Fotografie-advies`;
+      let summary = `Gebaseerd op "${wat || `algemene shoot`}" in ${waar || `de gekozen regio`} (${wanneer || formatDateNl(w.date)}).`;
+      let gearIds = [`cam-250d`, `lens-18-55`, `lens-55-250`, `flt-cpl-58`, `acc-bag`];
+      let bullets = [];
+      let compTip = `Gebruik de regel van derden of gulden snede als hulplijn om de blik naar het hoofdonderwerp te sturen.`;
+
+      if (/drone|mini 4|luchtfoto|vlieg|fpv/.test(q)) {
+        title = `Drone- & Luchtfoto-advies (DJI Mini 4 Pro)`;
+        gearIds = [`drone-mini4pro`, `cam-gopro9`, `cam-250d`, `lens-18-55`, `acc-bag`];
+        bullets = [
+          `Controleer vóór opstijgen GoDrone (LVNL) en DJI GEO-zones rond ${waar || `de vlieglocatie`} op CTR-zones of vogelbroedgebied.`,
+          `Huidige grondwind: ${w.windKmh} km/u (stoten ${w.gustKmh} km/u). Op vlieghoogte staat meer wind — laat de drone na start 1–2m hoveren.`,
+          `Temperatuur ${w.tempC}°C: bij kou lopen accu's sneller leeg en kan je smartphone-scherm uitvallen; houd altijd vrij zicht (VLOS).`,
+          `Neem de Canon EOS 250D + 18-55mm eventueel mee voor beelden vanaf de grond.`
+        ];
+        compTip = `Vogelperspectief vanaf 80–120m geeft veel overzicht in het landschap; draai niet te snel om de top-as (yaw) bij harde wind.`;
+      } else if (/vogel|scope|konuspot|awd|natuur|wildlife/.test(q)) {
+        title = `Natuur-, Vogel- & Digiscoping-advies`;
+        gearIds = [`cam-250d`, `lens-55-250`, `lens-75-300`, `scope-konuspot80`, `tri-tripod`, `acc-rs60e3`, `flt-cpl-58`, `acc-bag`];
+        bullets = [
+          `Gebruik de Canon EF-S 55-250mm IS (met beeldstabilisatie) uit de hand of de Konuspot-80 + T2-adapter op het driepootstatief.`,
+          `Sluit de Canon RS-60E3 bedrade ontspanner aan bij digiscoping: bij 20–60× vergroting geeft elke aanraking bewegingsonscherpte.`,
+          `Ga bij voorkeur een uur voor zonsopkomst of zonsondergang op pad voor zacht licht en actieve dieren.`,
+          `Neem je smartphone-adapter voor de Konuspot-80 mee om snel door het oculair te filmen.`
+        ];
+        compTip = `Verdiep je in het gedrag van je onderwerp en kies bij overgang naar buien een veilig punt voor dramatische wolkenluchten.`;
+      } else if (/boot|rijn|water|zee|meer|schip/.test(q)) {
+        title = `Boottocht & Waterfotografie-advies`;
+        gearIds = [`cam-250d`, `cam-gopro9`, `lens-18-55`, `lens-55-250`, `flt-cpl-58`, `flt-nd-58`, `acc-bag`];
+        bullets = [
+          `Schroef het 58mm Circulair Polarisatiefilter (CPL) op je lens om schitteringen op het water weg te nemen en luchten te verdiepen.`,
+          `Gebruik aan boord de GoPro Hero 9 Black voor natte/beweeglijke momenten en kortere sluitertijden op de 250D tegen motortrilling.`,
+          `Bescherm frontlenzen met het UV-filter en gebruik zonnekappen (ET-63) tegen opspattend water.`
+        ];
+        compTip = `Laat de rivieroevers diagonaal door het beeld lopen en speel met kikkerperspectief dicht boven de reling.`;
+      } else if (/ster|astro|nacht|melkweg|maan/.test(q)) {
+        title = `Astro- & Nachtfotografie-advies`;
+        gearIds = [`cam-250d`, `lens-18-55`, `lens-55-250`, `scope-konuspot80`, `tri-tripod`, `acc-rs60e3`, `acc-bahtinov`, `acc-bag`];
+        bullets = [
+          `Klik het 3D-geprinte 58mm Bahtinov-masker op je lens en stel handmatig scherp op een heldere ster tot de drie diffractiestrepen symmetrisch staan.`,
+          `Gebruik het driepootstatief + Canon RS-60E3 bedrade ontspanner en schakel Live View/MF in.`,
+          `Bewolking is nu ${w.cloudsPct}% bij ${w.tempC}°C: houd rekening met dauw op de frontlens tijdens heldere winternachten.`
+        ];
+        compTip = `Plaats de maan of een verlicht voorgrondobject op een snijpunt van de regel van derden voor diepte in nachtopnames.`;
+      } else if (/macro|tussenring|insect|bloem|dichtbij/.test(q)) {
+        title = `Macrofotografie-advies (Tussenringen 13 / 21 / 31mm)`;
+        gearIds = [`cam-250d`, `opt-macro-tubes`, `lens-18-55`, `lens-55-250`, `tri-tripod`, `tri-gorillapod`, `acc-rs60e3`, `acc-bag`];
+        bullets = [
+          `Combineer één tussenring (13 mm, 21 mm of 31 mm — of samen 65 mm) tussen je EOS 250D en 18-55mm of 55-250mm lens.`,
+          `Hoewel de C-AF ringen elektronische contactpunten hebben, is handmatig scherpstellen (MF) door de camera iets naar voren/achteren te bewegen het meest precies.`,
+          `Bij ${w.windKmh} km/u wind: gebruik het flexibele mini-statief of verhoog je sluitertijd om bewegende takjes te bevriezen.`
+        ];
+        compTip = `Speel met een kleine scherptediepte zodat je onderwerp scherp blijft en de achtergrond verandert in zachte creatieve onscherpte.`;
+      } else if (/bokeh|lensball|kristal|creatief|kerst/.test(q)) {
+        title = `Creatief Bokeh-masker & Lensball-advies`;
+        gearIds = [`cam-250d`, `lens-55-250`, `lens-18-55`, `acc-bokeh`, `acc-lensball`, `tri-gorillapod`, `acc-bag`];
+        bullets = [
+          `Zet je Canon EOS 250D op de Av-stand en kies het laagste f-getal (f/3.5 of f/4 op de 18-55mm of 55-250mm).`,
+          `Zoom met de 55-250mm in tussen 100–200 mm, houd je voorgrondonderwerp dichtbij en plaats lampjes ver in de achtergrond.`,
+          `Omdat het 58mm bokeh-masker licht tegenhoudt: zet belichtingscompensatie op +1 of +2 stops of verhoog de ISO licht.`,
+          `Laat bij de kristallen lensballen het onderwerp op kop door de bol scherpstellen terwijl de achtergrond vervaagt.`
+        ];
+        compTip = `Gebruik een laag kikkerperspectief bij de lensball voor reflecties van wolken, gebouwen of kerstverlichting.`;
+      } else if (/studio|fototent|product|binnen|flits/.test(q)) {
+        title = `Studio- & Productfotografie-advies`;
+        gearIds = [`cam-250d`, `lens-18-55`, `stu-lighttent`, `stu-spots`, `stu-bracket`, `stu-speedlite`, `tri-table`, `acc-rs60e3`];
+        bullets = [
+          `Gebruik de fototent met het bijbehorende camerastatief / tafelbeugel en de twee studio-spots met slimme LED-lampen (geen hitteontwikkeling).`,
+          `Stel een vaste witbalans en handmatige belichting in zodat alle productfoto's in de reeks dezelfde kleur krijgen.`,
+          `Optioneel: gebruik de Canon Speedlite 270EX II als indirecte invulflits.`
+        ];
+        compTip = `Zorg voor een strakke achtergronddoek zonder kreuken en houd de horizonlijn waterpas.`;
+      } else {
+        bullets = [
+          `Neem de Canon EOS 250D + 18-55mm en 55-250mm mee voor maximale flexibiliteit van groothoek tot tele.`,
+          `Het 58mm CPL-filter en de zonnekappen zorgen voor contrastrijkere kleuren bij wisselend licht.`,
+          `Houd de Canon RS-60E3 en het reisstatief bij de hand als je tijdens het gouden uur met langere sluitertijden werkt.`
+        ];
+      }
+
+      if (rain && !/studio|fototent|binnen/.test(q)) {
+        if (gearIds.indexOf(`prot-jjc-ri9`) === -1) gearIds.unshift(`prot-jjc-ri9`);
+        bullets.unshift(`Regenwaarschuwing (${w.precipMm.toFixed(1)} mm · ${w.precipProb}%): pak de JJC RI-9 Camera Regenhoes en extra microvezeldoekjes in.`);
+      }
+
+      lastRecommendedGearIds = gearIds;
+
+      const titleEl = document.getElementById(`route-advice-title`);
+      const chipEl = document.getElementById(`route-advice-weather-chip`);
+      const sumEl = document.getElementById(`route-advice-summary`);
+      const chipsWrap = document.getElementById(`route-recommended-chips`);
+      const bulletsWrap = document.getElementById(`route-advice-bullets`);
+      const tipEl = document.getElementById(`route-composition-tip`);
+
+      if (titleEl) titleEl.textContent = title;
+      if (chipEl) {
+        chipEl.className = rain ? `status-chip chip-sage` : `status-chip chip-cyan`;
+        chipEl.textContent = `${w.tempC}°C · ${w.windKmh} km/u · ${w.precipMm.toFixed(1)} mm`;
+      }
+      if (sumEl) sumEl.textContent = summary;
+      if (tipEl) tipEl.textContent = compTip;
+
+      if (chipsWrap) {
+        const gearMap = {};
+        getAllGear().forEach(function (g) { gearMap[g.id] = g; });
+        chipsWrap.innerHTML = gearIds.map(function (gid) {
+          const g = gearMap[gid];
+          if (!g) return ``;
+          if (g.loanedTo) {
+            return `<span class="status-chip chip-amber">${g.name} (Uitgeleend aan ${g.loanedTo})</span>`;
+          }
+          if (gid === `prot-jjc-ri9`) {
+            return `<span class="status-chip chip-sage">${g.name}</span>`;
+          }
+          return `<span class="status-chip chip-cyan">${g.name}</span>`;
+        }).join(``);
+      }
+
+      if (bulletsWrap) {
+        bulletsWrap.innerHTML = bullets.map(function (b) {
+          return `<li>${b}</li>`;
+        }).join(``);
+      }
+    }
+
+    function syncAdviceToPackingList() {
+      const allPack = getAllPackingItems();
+      const gearMap = {};
+      getAllGear().forEach(function (g) { gearMap[g.id] = g; });
+
+      let addedCount = 0;
+      let skippedLoaned = [];
+
+      allPack.forEach(function (p) {
+        if (p.gearId && lastRecommendedGearIds.indexOf(p.gearId) !== -1) {
+          const g = gearMap[p.gearId];
+          if (g && g.loanedTo) {
+            skippedLoaned.push(`${g.name} (${g.loanedTo})`);
+          } else {
+            appState.packingChecked[p.id] = true;
+            addedCount++;
+          }
+        }
+      });
+
+      if (isRainExpected()) {
+        appState.packingChecked[`pack-jjc-ri9`] = true;
+      }
+
+      if (skippedLoaned.length > 0) {
+        showBanner(`${addedCount} items op paklijst gezet. Let op, uitgeleend: ${skippedLoaned.join(`, `)}.`, `warn`);
+      } else {
+        showBanner(`${addedCount} aanbevolen items uit het route-advies op je paklijst gezet.`, `success`);
+      }
+      renderAll();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // DJI MINI 4 PRO PRE-FLIGHT CHECKLIST
+    // =========================================================================
+    function toggleDroneCheck(id) {
+      appState.droneChecks[id] = !appState.droneChecks[id];
+      renderDroneSection();
+      updateKpis();
+      saveAppState();
+    }
+
+    function resetDroneChecklist() {
+      appState.droneChecks = {};
+      renderDroneSection();
+      updateKpis();
+      saveAppState();
+    }
+
+    function evaluateDroneStatus() {
+      const w = appState.weather;
+      const rain = isRainExpected();
+      if (w.precipMm >= 0.2 || w.windKmh > 38 || w.gustKmh > 45) {
+        return {
+          level: `nogo`,
+          label: `Niet vliegen`,
+          badgeCls: `chip-error`,
+          title: `Code Rood — Niet veilig voor DJI Mini 4 Pro`,
+          summary: `Door ${w.precipMm >= 0.2 ? `neerslag (${w.precipMm.toFixed(1)} mm)` : `te harde wind (${w.windKmh} km/u, stoten ${w.gustKmh} km/u)`} overschrijden de omstandigheden de veilige marge van de sub-250g drone.`
+        };
+      }
+      if (w.windKmh >= 26 || w.gustKmh >= 35 || w.tempC <= 8 || w.precipProb >= 40) {
+        const reasons = [];
+        if (w.windKmh >= 26 || w.gustKmh >= 35) reasons.push(`stevige wind (${w.windKmh} km/u, vlagen ${w.gustKmh} km/u)`);
+        if (w.tempC <= 8) reasons.push(`koude temperatuur (${w.tempC}°C: accu loopt sneller leeg)`);
+        if (w.precipProb >= 40) reasons.push(`kans op buien (${w.precipProb}%)`);
+        return {
+          level: `caution`,
+          label: `Let op`,
+          badgeCls: `chip-amber`,
+          title: `Code Geel — Vliegen met extra voorzichtigheid`,
+          summary: `Aandachtspunt: ${reasons.join(` · `)}. Laat na opstijgen 1 min op 1–2m hoveren om de accu op te warmen en houd Sport Mode paraat.`
+        };
+      }
+      return {
+        level: `go`,
+        label: `Veilig vliegen`,
+        badgeCls: `chip-sage`,
+        title: `Code Groen — Goede vliegcondities`,
+        summary: `Rustige wind (${w.windKmh} km/u), droog weer en helder zicht. Controleer alsnog GoDrone / LVNL-luchtruim en het Homepoint.`
+      };
+    }
+
+    function renderDroneSection() {
+      const verdict = evaluateDroneStatus();
+      const card = document.getElementById(`drone-verdict-card`);
+      const titleEl = document.getElementById(`drone-verdict-title`);
+      const badgeEl = document.getElementById(`drone-verdict-badge`);
+      const sumEl = document.getElementById(`drone-verdict-summary`);
+      const progEl = document.getElementById(`drone-check-progress`);
+      const listEl = document.getElementById(`drone-checklist-container`);
+
+      if (card) card.className = `drone-verdict status-${verdict.level}`;
+      if (titleEl) titleEl.textContent = verdict.title;
+      if (badgeEl) {
+        badgeEl.className = `status-chip ${verdict.badgeCls}`;
+        badgeEl.textContent = verdict.label;
+      }
+      if (sumEl) sumEl.textContent = verdict.summary;
+
+      let doneCount = 0;
+      DRONE_CHECKLIST_ITEMS.forEach(function (item) {
+        if (appState.droneChecks[item.id]) doneCount++;
+      });
+      if (progEl) progEl.textContent = `${doneCount} / ${DRONE_CHECKLIST_ITEMS.length}`;
+
+      if (listEl) {
+        listEl.innerHTML = DRONE_CHECKLIST_ITEMS.map(function (item) {
+          const done = !!appState.droneChecks[item.id];
+          return `
+            <label class="check-row ${done ? `is-done` : ``}">
+              <input type="checkbox" class="pack-checkbox" ${done ? `checked` : ``} onchange="toggleDroneCheck('${item.id}')">
+              <div class="pack-meta">
+                <span class="pack-title">${item.title}</span>
+                <span class="pack-sub">${item.detail}</span>
+              </div>
+            </label>
+          `;
+        }).join(``);
+      }
+    }
+
+    // =========================================================================
+    // GEAR CATALOG & LOAN REGISTRY
+    // =========================================================================
+    function setCatalogFilter(category) {
+      appState.catalogFilter = category;
+      const pills = document.getElementById(`catalog-category-pills`);
+      if (pills) {
+        Array.from(pills.querySelectorAll(`.filter-pill`)).forEach(function (btn) {
+          btn.classList.toggle(`is-active`, btn.textContent.trim() === category);
+        });
+      }
+      renderGearCatalog();
+      saveAppState();
+    }
+
+    function toggleLoanEditor(gearId) {
+      const box = document.getElementById(`loan-edit-${gearId}`);
+      if (box) box.classList.toggle(`hidden-panel`);
+    }
+
+    function saveLoanStatus(gearId) {
+      const inp = document.getElementById(`loan-input-${gearId}`);
+      if (!inp) return;
+      const person = inp.value.trim();
+      if (person) {
+        appState.gearLoaned[gearId] = person;
+      } else {
+        delete appState.gearLoaned[gearId];
+      }
+      renderAll();
+      saveAppState();
+    }
+
+    function clearLoanStatus(gearId) {
+      delete appState.gearLoaned[gearId];
+      renderAll();
+      saveAppState();
+    }
+
+    function toggleAddGearForm() {
+      const drawer = document.getElementById(`add-gear-drawer`);
+      if (drawer) drawer.classList.toggle(`hidden-panel`);
+    }
+
+    function addNewGearItem() {
+      const nameEl = document.getElementById(`new-gear-name`);
+      const catEl = document.getElementById(`new-gear-cat`);
+      const specsEl = document.getElementById(`new-gear-specs`);
+      if (!nameEl || !catEl || !specsEl) return;
+
+      const name = nameEl.value.trim();
+      if (!name) {
+        showBanner(`Vul een naam in voor het nieuwe uitrustingsitem.`, `warn`);
+        return;
+      }
+      appState.customGear.push({
+        id: `custom-gear-${Date.now()}`,
+        name: name,
+        category: catEl.value,
+        specs: specsEl.value.trim() || `Eigen toevoeging`,
+        notes: `Handmatig toegevoegd aan Frisiania inventaris.`,
+        loanedTo: ``
+      });
+      nameEl.value = ``;
+      specsEl.value = ``;
+      toggleAddGearForm();
+      showBanner(`${name} toegevoegd aan de catalogus.`, `success`);
+      renderAll();
+      saveAppState();
+    }
+
+    function renderGearCatalog() {
+      const grid = document.getElementById(`catalog-grid`);
+      if (!grid) return;
+      const searchEl = document.getElementById(`catalog-search`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = appState.catalogFilter || `Alles`;
+
+      const filtered = getAllGear().filter(function (g) {
+        const matchCat = cat === `Alles` || g.category === cat;
+        const hay = `${g.name} ${g.category} ${g.specs} ${g.notes} ${g.loanedTo}`.toLowerCase();
+        const matchQuery = !query || hay.indexOf(query) !== -1;
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="well" style="grid-column: 1 / -1;">Geen items gevonden voor "${query || cat}". Klik op 'Alles' of wis je zoekterm.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (g) {
+        const isLoaned = !!g.loanedTo;
+        const isRaincoat = g.id === `prot-jjc-ri9`;
+        let statusBadge = `<span class="status-chip chip-sage">Beschikbaar</span>`;
+        if (isLoaned) {
+          statusBadge = `<span class="status-chip chip-amber">Uitgeleend aan ${g.loanedTo}</span>`;
+        } else if (isRaincoat && isRainExpected()) {
+          statusBadge = `<span class="status-chip chip-sage">Regenbescherming Actief</span>`;
+        }
+
+        return `
+          <article class="gear-card ${isLoaned ? `is-loaned` : ``}">
+            <div>
+              <div class="gear-card-top">
+                <div>
+                  <span class="data-label">${g.category}</span>
+                  <h3 style="margin-top: 2px;">${g.name}</h3>
+                </div>
+                ${statusBadge}
+              </div>
+              <div class="gear-specs" style="margin-top: var(--space-xs);">${g.specs}</div>
+              <p class="gear-notes" style="margin-top: var(--space-xs);">${g.notes}</p>
+            </div>
+            <div>
+              <div class="gear-card-actions">
+                <button type="button" class="btn btn-sm" onclick="toggleLoanEditor('${g.id}')">
+                  ${isLoaned ? `Uitleen wijzigen` : `Uitlenen registreren`}
+                </button>
+                ${isLoaned ? `<button type="button" class="btn btn-sm btn-positive" onclick="clearLoanStatus('${g.id}')">Teruggebracht</button>` : ``}
+              </div>
+              <div id="loan-edit-${g.id}" class="loan-edit-row hidden-panel">
+                <input type="text" id="loan-input-${g.id}" class="input-ctrl" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" value="${g.loanedTo}" placeholder="Naam lener…">
+                <button type="button" class="btn btn-sm btn-primary" onclick="saveLoanStatus('${g.id}')">Opslaan</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // KPIs, EXPORT & RESET
+    // =========================================================================
+    function updateKpis() {
+      const w = appState.weather;
+      const rain = isRainExpected();
+
+      const kRainV = document.getElementById(`kpi-rain-value`);
+      const kRainD = document.getElementById(`kpi-rain-delta`);
+      if (kRainV && kRainD) {
+        kRainV.textContent = `${w.precipMm.toFixed(1)} mm (${w.precipProb}%)`;
+        kRainD.className = `metric-delta ${rain ? `is-positive` : `is-primary`}`;
+        kRainD.textContent = rain ? `JJC RI-9 Regenhoes vereist & groen aangevinkt` : `Droog weer · JJC RI-9 optioneel`;
+      }
+
+      const verdict = evaluateDroneStatus();
+      const kDroneV = document.getElementById(`kpi-drone-value`);
+      const kDroneD = document.getElementById(`kpi-drone-delta`);
+      if (kDroneV && kDroneD) {
+        kDroneV.textContent = verdict.label;
+        kDroneD.className = `metric-delta ${verdict.level === `go` ? `is-positive` : (verdict.level === `caution` ? `is-warning` : `is-error`)}`;
+        kDroneD.textContent = `${w.windKmh} km/u wind · ${w.tempC}°C (${formatDateNl(w.date)})`;
+      }
+
+      const allPack = getAllPackingItems();
+      const checkedCount = allPack.filter(function (p) { return !!appState.packingChecked[p.id]; }).length;
+      const kPackV = document.getElementById(`kpi-pack-value`);
+      const kPackD = document.getElementById(`kpi-pack-delta`);
+      if (kPackV && kPackD) {
+        kPackV.textContent = `${checkedCount} / ${allPack.length}`;
+        kPackD.className = `metric-delta ${appState.packingChecked[`pack-jjc-ri9`] ? `is-positive` : ``}`;
+        kPackD.textContent = appState.packingChecked[`pack-jjc-ri9`] ? `Inclusief JJC RI-9 Regenhoes` : `Vink items aan voor vertrek`;
+      }
+
+      const allGear = getAllGear();
+      const loanedCount = allGear.filter(function (g) { return !!g.loanedTo; }).length;
+      const kGearV = document.getElementById(`kpi-gear-value`);
+      const kGearD = document.getElementById(`kpi-gear-delta`);
+      if (kGearV && kGearD) {
+        kGearV.textContent = `${allGear.length - loanedCount} / ${allGear.length}`;
+        kGearD.className = `metric-delta ${loanedCount > 0 ? `is-warning` : `is-positive`}`;
+        kGearD.textContent = loanedCount > 0 ? `${loanedCount} item(s) momenteel uitgeleend` : `Volledige set aanwezig in KALLAX`;
+      }
+    }
+
+    function exportSuiteData() {
+      const w = appState.weather;
+      const locMeta = LOCATIONS_META[w.location] || LOCATIONS_META.alkmaar;
+      const checkedItems = getAllPackingItems()
+        .filter(function (p) { return !!appState.packingChecked[p.id]; })
+        .map(function (p) { return `[x] ${p.name}`; });
+
+      const lines = [
+        `FRISIANIA PHOTOGRAPHY & DRONE SUITE v10.0 — PAKLIJST & VLUCHTRAPPORT`,
+        `Datum: ${w.date} (${w.timeslot})`,
+        `Locatie: ${locMeta.label}`,
+        `Weer: ${w.tempC}°C | Neerslag: ${w.precipMm.toFixed(1)} mm (${w.precipProb}%) | Wind: ${w.windKmh} km/u (stoten ${w.gustKmh} km/u)`,
+        `JJC RI-9 Regenhoes Advies: ${isRainExpected() ? `VEREIST (regen verwacht)` : `Niet vereist (droog)`}`,
+        `Drone status (DJI Mini 4 Pro): ${evaluateDroneStatus().title}`,
+        `Shoot / Route: ${appState.routeWat} @ ${appState.routeWaar}`,
+        ``,
+        `INGEPAKTE ITEMS (${checkedItems.length}):`,
+        checkedItems.length ? checkedItems.join(`\n`) : `(Geen items aangevinkt)`
+      ];
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `frisiania-paklijst-${w.date}.txt`
+        });
+        showBanner(`Paklijst geëxporteerd als frisiania-paklijst-${w.date}.txt`, `success`);
+      }
+    }
+
+    function handleResetSuite(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik nogmaals om te resetten`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Standaard herstellen`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Standaard herstellen`;
+
+      appState = {
+        weather: {
+          location: `alkmaar`,
+          date: `2026-12-25`,
+          timeslot: `middag`,
+          scenario: `auto`,
+          precipMm: 0.0,
+          precipProb: 15,
+          windKmh: 14,
+          gustKmh: 21,
+          tempC: 4,
+          cloudsPct: 35,
+          kpIndex: 2.3
+        },
+        packingChecked: {},
+        customPackingItems: [],
+        raincoatManualOverride: null,
+        droneChecks: {},
+        gearLoaned: {},
+        customGear: [],
+        catalogFilter: `Alles`,
+        routeWat: `Natuur & Vogels met spotting scope`,
+        routeWaar: `Alkmaar (Noord-Holland)`,
+        routeWanneer: `2026-12-25 · Middag`
+      };
+      onWeatherInputChange();
+      setCatalogFilter(`Alles`);
+      showBanner(`Suite teruggezet naar standaardinstellingen.`, `info`);
+    }
+
+    function renderAll() {
+      renderWeatherSection();
+      renderPackingList();
+      updateRouteAdvice();
+      renderDroneSection();
+      renderGearCatalog();
+      updateKpis();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initSuite() {
+      await loadAppState();
+
+      // Ensure weather values match current scenario if auto
+      if (appState.weather.scenario === `auto`) {
+        const fc = computeForecastFor(appState.weather.location, appState.weather.date, appState.weather.timeslot);
+        appState.weather.precipMm = fc.precipMm;
+        appState.weather.precipProb = fc.precipProb;
+        appState.weather.windKmh = fc.windKmh;
+        appState.weather.gustKmh = fc.gustKmh;
+        appState.weather.tempC = fc.tempC;
+        appState.weather.cloudsPct = fc.cloudsPct;
+        appState.weather.kpIndex = fc.kpIndex;
+      }
+
+      const rw = document.getElementById(`route-wat`);
+      const rwa = document.getElementById(`route-waar`);
+      const rwn = document.getElementById(`route-wanneer`);
+      if (rw) rw.value = appState.routeWat;
+      if (rwa) rwa.value = appState.routeWaar;
+      if (rwn) rwn.value = appState.routeWanneer;
+
+      applyRaincoatAutomation(false);
+      syncWeatherInputsToUI();
+      setCatalogFilter(appState.catalogFilter || `Alles`);
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initSuite);
+  </script>
+</body>
+</html>

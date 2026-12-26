@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frisiania Photography — Portfolio &amp; NAS Beheer (v8.0)</title>
+  <title>Frisiania Photography — Portfolio &amp; NAS Beheer (v5.0)</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand">
         <div class="brand-icon">🖼️</div>
         <div>
-          <h1>Frisiania Photography <span class="version-pill">v8.0</span></h1>
+          <h1>Frisiania Photography <span class="version-pill">v5.0</span></h1>
           <small>Synology Photos &amp; NAS Beheer</small>
         </div>
       </div>
@@ -30,28 +30,25 @@
   <main>
     <section class="card">
       <div class="card-top">
-        <h3>🗄️ Synology Photos NAS Mappenstructuur</h3>
-        <span class="badge">NAS Archief</span>
+        <h3>💾 Synology NAS Fotobeheer</h3>
+        <span class="badge">Synology Photos</span>
       </div>
-      <p style="color:var(--muted); font-size:0.88rem;">
-        Overzicht van de web-app bestanden op je Synology NAS webserver:
+      <p style="color:var(--muted); font-size:0.88rem; margin:0 0 10px 0;">
+        Je foto's en web-app worden automatisch beheerd via je Synology NAS:
       </p>
 
-      <div class="detail-block">
-        <strong>📂 NAS Web Server Map:</strong> <code>/web/fotoset/</code><br/>
-        - 📄 <code>index.html</code> (Startpagina &amp; Scenario Selector)<br/>
-        - 📄 <code>route.html</code> (AI Route &amp; Fotospot Planner)<br/>
-        - 📄 <code>uitrusting.html</code> (Inventaris &amp; Paklijst)<br/>
-        - 📄 <code>drone.html</code> (FlyWise Drone &amp; Weather Dashboard)<br/>
-        - 📄 <code>fotoclub.html</code> (Spiekbrief &amp; Theorie)<br/>
-        - 📄 <code>portfolio.html</code> (NAS Beheer)<br/>
-        - 🎨 <code>style.css</code> (Centraal Stylesheet)
+      <div class="alert-box ok">
+        <strong>📁 Mapstructuur op NAS:</strong><br/>
+        • <strong>`/web/fotoset/`</strong> — De bestanden van deze web-app (index.html, style.css, uitrusting.html, etc.)<br/>
+        • <strong>`/photo/`</strong> — Synology Photos hoofdbibliotheek voor al je RAW en JPEG opnames van de Canon EOS 250D en DJI Mini 4 Pro.<br/><br/>
+        <strong>🔄 Synology Cloud Sync:</strong><br/>
+        Bestanden die je opslaat in de Google Drive map <code>GEMINI/Frisiania</code> worden automatisch gesynchroniseerd met <code>/web/fotoset/</code> op je NAS!
       </div>
     </section>
   </main>
 
   <footer>
-    <span>Frisiania Photography · v8.0</span>
+    <span>Frisiania Photography · v5.0</span>
     <span>NAS Pad: /web/fotoset/portfolio.html</span>
   </footer>
 </body>
