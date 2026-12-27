@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frisiania Photography — Route, Landmarks &amp; Vergezichten Adviseur (v14.0)</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .spot-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .tag-landmark { background: rgba(31, 111, 235, 0.25); color: #58a6ff; border: 1px solid #1f6feb; }
+    .tag-vergezicht { background: rgba(210, 153, 34, 0.25); color: #f2cc60; border: 1px solid #d29922; }
+    .tag-natuur { background: rgba(35, 134, 54, 0.25); color: #3fb950; border: 1px solid #238636; }
+    .tag-foto { background: rgba(163, 113, 247, 0.25); color: #bc8cff; border: 1px solid #8957e5; }
+    
+    .filter-btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-chip:hover { border-color: var(--accent-2); }
+    .filter-chip.active {
+      background: var(--accent-2);
+      border-color: #58a6ff;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(31, 111, 235, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🗺️</div>
+        <div>
+          <h1>Frisiania Photography <span class="version-pill">v14.0</span></h1>
+          <small>Route, Landmarks &amp; Vergezichten Adviseur</small>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <a class="btn" href="./index.html">📷 Start</a>
+        <a class="btn primary" href="./route.html">🗺️ Route &amp; Spots</a>
+        <a class="btn" href="./uitrusting.html">🎒 Inventaris</a>
+        <a class="btn" href="./drone.html">🚁 Drone &amp; Weer</a>
+        <a class="btn" href="./fotoclub.html">📘 Fotoclub</a>
+        <a class="btn" href="./portfolio.html">🖼️ Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-top">
+        <h3>📍 Route, Landmarks &amp; Vergezichten Planner</h3>
+        <span class="badge">Vrije Invoer + Fotospots</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin:0 0 12px 0;">
+        Stel je route van Vertrekpunt (A) naar Bestemming (B) in. De planner ontdekt automatisch fotogenieke <strong>landmarks</strong>, iconische <strong>bezienswaardigheden</strong> en panoramische <strong>vergezichten</strong> op het traject!
+      </p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Vertrekpunt (Punt A)</label>
+          <input type="text" id="startLocation" placeholder="bijv. Nijmegen, Haarlem, Thuis..." value="Nijmegen" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Bestemming (Punt B)</label>
+          <input type="text" id="endLocation" placeholder="bijv. Düsseldorf, AWD, Posbank..." value="Düsseldorf" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Vervoersmiddel</label>
+          <select id="transportType">
+            <option value="auto">🚗 Auto</option>
+            <option value="fiets">🚲 Fiets</option>
+            <option value="benenwagen">🥾 Wandelen</option>
+            <option value="boot">🚢 Boot / Varen</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn primary" style="flex:1; min-width:200px; font-weight:bold;" onclick="calculateRouteSpots()">🔍 Zoek Landmarks, Bezienswaardigheden &amp; Vergezichten</button>
+        <button class="btn accent" onclick="openGoogleMapsNav()">🗺️ Open Maps Navigatie ➔</button>
+      </div>
+
+      <!-- FILTER OPTIONS -->
+      <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+        <label style="font-size:0.8rem; color:var(--muted);">Filter op type fotospot:</label>
+        <div class="filter-btn-group">
+          <button class="filter-chip active" onclick="filterSpotCategory('all', this)">✨ Alles tonen</button>
+          <button class="filter-chip" onclick="filterSpotCategory('landmark', this)">🏛️ Landmarks</button>
+          <button class="filter-chip" onclick="filterSpotCategory('vergezicht', this)">🌅 Vergezichten &amp; Panorama's</button>
+          <button class="filter-chip" onclick="filterSpotCategory('bezienswaardigheid', this)">📸 Bezienswaardigheden</button>
+          <button class="filter-chip" onclick="filterSpotCategory('natuur', this)">🌲 Natuur &amp; Wildlife</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTOSPOTS DISPLAY -->
+    <section class="grid" id="spotsGrid">
+    </section>
+  </main>
+
+  <footer>
+    <span>Frisiania Photography · v14.0</span>
+    <span>NAS Pad: /web/fotoset/route.html</span>
+  </footer>
+
+  <script>
+    let currentCategoryFilter = 'all';
+    let generatedSpotsCache = [];
+
+    const spotDatabase = [
+      {
+        keywords: ['nijmegen', 'waal', 'ooij', 'duitsland', 'emmerich', 'düsseldorf', 'rijn'],
+        km: 'KM 0 · Vertrek',
+        title: 'Waalkade & Waalbrug Nijmegen',
+        cat: 'landmark',
+        typeLabel: '🏛️ Iconisch Landmark',
+        text: 'De beeldbepalende stalen bogen van de Waalbrug en de spiegeling in het Waalwater.',
+        photoTip: '<strong>📷 Fototip:</strong> Gebruik Stand Av f/8 op statief met je EF-S 18-55mm lens. Vanaf het eiland Veur-Lent heb je een prachtig panoramavergezicht op de historische skyline.',
+        searchQuery: 'Waalkade Nijmegen fotospot'
+      },
+      {
+        keywords: ['nijmegen', 'emmerich', 'duitsland', 'düsseldorf', 'kleve', 'rijn'],
+        km: 'KM 35 · Tussenstop',
+        title: 'Rheinbrücke Emmerich am Rhein',
+        cat: 'vergezicht',
+        typeLabel: '🌅 Panoramisch Vergezicht & Landmark',
+        text: 'De langste hangbrug van Duitsland (de "Golden Gate aan de Rijn") met weids uitzicht over de Rijn en uiterwaarden.',
+        photoTip: '<strong>📷 Fototip:</strong> Prachtig tijdens het Gouden Uur. Gebruik je 58mm CPL-polarisatiefilter om reflecties op het water te verminderen en je 55-250mm telezoom voor strak ingekaderde vergezichten.',
+        searchQuery: 'Rheinbrücke Emmerich fotospot'
+      },
+      {
+        keywords: ['düsseldorf', 'rijn', 'duitsland', 'medienhafen'],
+        km: 'KM 115 · Bestemming',
+        title: 'MedienHafen & Rheinturm Düsseldorf',
+        cat: 'bezienswaardigheid',
+        typeLabel: '📸 Architectuur & Bezienswaardigheid',
+        text: 'De futuristische en schuine Gehry-gebouwen gecombineerd met de 240m hoge Rheinturm.',
+        photoTip: '<strong>📷 Fototip:</strong> Gebruik de 0.45x Groothoek voorzetlens of 18mm stand voor strakke verticale lijnen (Compositie Bouwsteen #1 & #7).',
+        searchQuery: 'Medienhafen Dusseldorf fotospot'
+      },
+      {
+        keywords: ['haarlem', 'awd', 'duinen', 'bloemendaal', 'zandvoort', 'waterleidingduinen', 'vogelenzang'],
+        km: 'Punt A / Locatie',
+        title: 'AWD Duinmeren & Groot Uitzichtpunt',
+        cat: 'vergezicht',
+        typeLabel: '🌅 Vergezicht & Wildlife',
+        text: 'Panoramisch vergezicht over het glooiende duinlandschap, de spiegelende duinmeren en schilderachtige bosranden.',
+        photoTip: '<strong>📷 Fototip:</strong> Vroeg in de ochtend bij zonsopkomst. Fotografeer damherten op ooghoogte (Bouwsteen #4) met de 55-250mm IS lens op XS Monopod.',
+        searchQuery: 'Amsterdamse Waterleidingduinen fotospot'
+      },
+      {
+        keywords: ['bloemendaal', 'zandvoort', 'strand', 'zeezicht', 'zee'],
+        km: 'Punt B / Strand',
+        title: 'Strand Bloemendaal & Noordzee Panoramas',
+        cat: 'vergezicht',
+        typeLabel: '🌅 Vergezicht & Strand',
+        text: 'Weids zeegezicht met opwaaiende branding, zonsondergang en rennende honden.',
+        photoTip: '<strong>📷 Fototip:</strong> Gebruik Stand Tv (1/1000s tot 1/2000s) voor actie. Bescherm je EOS 250D met de siliconen bodycase tegen zand.',
+        searchQuery: 'Bloemendaal aan Zee fotospot'
+      },
+      {
+        keywords: ['posbank', 'veluwe', 'rheden', 'arnhem'],
+        km: 'Hoogtepunt',
+        title: 'Paviljoen Posbank & Herikhuizerveld',
+        cat: 'vergezicht',
+        typeLabel: '🌅 Iconisch Vergezicht',
+        text: 'Een van de beroemdste panoramische vergezichten van Nederland over de heuvelachtige heidevelden en IJsselvallei.',
+        photoTip: '<strong>📷 Fototip:</strong> Vroeg in de ochtend met ochtendmist in de dalen. EF-S 18-55mm f/8 op statief.',
+        searchQuery: 'Posbank vergezicht fotospot'
+      }
+    ];
+
+    function calculateRouteSpots() {
+      const start = document.getElementById('startLocation').value.trim();
+      const end = document.getElementById('endLocation').value.trim();
+      const grid = document.getElementById('spotsGrid');
+      grid.innerHTML = '';
+
+      if (!start || !end) {
+        grid.innerHTML = '<div class="card alert-box warn">Vul a.u.b. zowel een Vertrekpunt (A) als Bestemming (B) in.</div>';
+        return;
+      }
+
+      const queryText = (start + ' ' + end).toLowerCase();
+      generatedSpotsCache = [];
+
+      spotDatabase.forEach(spot => {
+        const matches = spot.keywords.some(kw => queryText.includes(kw));
+        if (matches) {
+          generatedSpotsCache.push(spot);
+        }
+      });
+
+      generatedSpotsCache.push({
+        km: 'Vertrekpunt · ' + start,
+        title: 'Landmarks & Architectuur rond ' + start,
+        cat: 'landmark',
+        typeLabel: '🏛️ Landmark & Historie',
+        text: 'Verken het historische of moderne centrum van ' + start + ' voor opvallende gebouwen, monumenten en stadsiconen.',
+        photoTip: '<strong>📷 Fototip:</strong> Zoek naar inleidende lijnen (straten/grachten) en stel af op Stand Av (f/8).',
+        searchQuery: start + ' monumenten bezienswaardigheden fotospot'
+      });
+
+      generatedSpotsCache.push({
+        km: 'Onderweg op Traject',
+        title: 'Panoramisch Vergezicht tussen ' + start + ' & ' + end,
+        cat: 'vergezicht',
+        typeLabel: '🌅 Panoramisch Vergezicht',
+        text: 'Zoek op het hoogste punt of langs de waterkant op de route naar weidse panoramauitzichten over het landschap.',
+        photoTip: '<strong>📷 Fototip:</strong> Gebruik een groothoekstand (18mm) met diepte in de voorgrond (bloemen, paaltje of rotsen). Neem bij twijfel de JJC RI-9 regenhoes mee bij neerslag!',
+        searchQuery: start + ' naar ' + end + ' uitkijkpunt vergezicht'
+      });
+
+      generatedSpotsCache.push({
+        km: 'Bestemming · ' + end,
+        title: 'Fotogenieke Bezienswaardigheid in ' + end,
+        cat: 'bezienswaardigheid',
+        typeLabel: '📸 Foto Hotspot & Cultuur',
+        text: 'De meest gefotografeerde bezienswaardigheden en fotospots bij aankomst in ' + end + '.',
+        photoTip: '<strong>📷 Fototip:</strong> Wissel tussen 18-55mm voor overzicht en 55-250mm voor scherpe detailopnames.',
+        searchQuery: end + ' fotospots bezienswaardigheden'
+      });
+
+      renderSpots();
+    }
+
+    function renderSpots() {
+      const grid = document.getElementById('spotsGrid');
+      grid.innerHTML = '';
+
+      const filtered = generatedSpotsCache.filter(spot => {
+        if (currentCategoryFilter === 'all') return true;
+        return spot.cat === currentCategoryFilter;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="card alert-box ok">Geen specifieke fotospots gevonden voor deze categorie. Kies "Alles tonen".</div>';
+        return;
+      }
+
+      filtered.forEach(spot => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        
+        let tagClass = 'tag-landmark';
+        if (spot.cat === 'vergezicht') tagClass = 'tag-vergezicht';
+        if (spot.cat === 'natuur') tagClass = 'tag-natuur';
+        if (spot.cat === 'bezienswaardigheid') tagClass = 'tag-foto';
+
+        const mapsSearchUrl = 'https://www.google.com/maps/search/' + encodeURIComponent(spot.searchQuery);
+
+        card.innerHTML = `
+          <div class="card-top">
+            <h3>📍 ${spot.title}</h3>
+            <span class="badge">${spot.km}</span>
+          </div>
+          <div>
+            <span class="spot-tag ${tagClass}">${spot.typeLabel}</span>
+          </div>
+          <p class="desc" style="color:var(--text); margin: 8px 0;">${spot.text}</p>
+          <div class="alert-box ok" style="font-size:0.85rem; margin: 8px 0;">
+            ${spot.photoTip}
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <a class="btn primary" href="${mapsSearchUrl}" target="_blank">📍 Zoek op Google Maps ➔</a>
+            <a class="btn accent" href="./uitrusting.html?location=${encodeURIComponent(spot.title)}">🎒 Check Paklijst &amp; Weer</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterSpotCategory(cat, btn) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderSpots();
+    }
+
+    function openGoogleMapsNav() {
+      const start = document.getElementById('startLocation').value.trim();
+      const end = document.getElementById('endLocation').value.trim();
+      const mode = document.getElementById('transportType').value;
+      
+      let dirMode = 'driving';
+      if (mode === 'fiets') dirMode = 'bicycling';
+      if (mode === 'benenwagen') dirMode = 'walking';
+      if (mode === 'boot') dirMode = 'transit';
+
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(start)}&destination=${encodeURIComponent(end)}&travelmode=${dirMode}`;
+      window.open(url, '_blank');
+    }
+
+    calculateRouteSpots();
+  </script>
+</body>
+</html>
