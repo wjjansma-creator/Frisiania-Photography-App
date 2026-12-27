@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frisiania Photography — Route &amp; Fotospot Adviseur (v5.0)</title>
+  <title>Frisiania Photography — Vrije Route Planner &amp; Fotospots (v12.0)</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -12,8 +12,8 @@
       <div class="brand">
         <div class="brand-icon">🗺️</div>
         <div>
-          <h1>Frisiania Photography <span class="version-pill">v5.0</span></h1>
-          <small>Route Planner &amp; Fotospot Adviseur</small>
+          <h1>Frisiania Photography <span class="version-pill">v12.0</span></h1>
+          <small>Vrije Route Planner &amp; Fotospot Adviseur</small>
         </div>
       </div>
       <nav class="nav-bar">
@@ -30,35 +30,36 @@
   <main>
     <section class="card">
       <div class="card-top">
-        <h3>📍 Fototraject &amp; Tussenstop Planner</h3>
-        <span class="badge">Route Adviseur</span>
+        <h3>📍 Vrije Route &amp; Fotospot Planner</h3>
+        <span class="badge">Geen Presets · Vrije Invoer</span>
       </div>
       <p style="color:var(--muted); font-size:0.88rem; margin:0 0 12px 0;">
-        Kies een populair fototraject of stel je eigen route van Punt A naar Punt B in om de beste fotospots te ontdekken:
+        Vul je vertrekpunt en bestemming in voor op-maat fotoadvies en directe Google Maps navigatie:
       </p>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
         <div>
-          <label style="font-size:0.8rem; color:var(--muted);">Selecteer Traject Preset</label>
-          <select id="routePreset" onchange="applyRoutePreset()">
-            <option value="nijmegen_duesseldorf">Nijmegen ➔ Düsseldorf (Rijn &amp; Grensstreek)</option>
-            <option value="duinen_strand">Haarlem / AWD ➔ Bloemendaal aan Zee</option>
-            <option value="gelderse_poort">Gelderse Poort &amp; Ooijpolder (Uiterwaarden)</option>
-          </select>
+          <label style="font-size:0.8rem; color:var(--muted);">Vertrekpunt (Punt A)</label>
+          <input type="text" id="startLocation" placeholder="bijv. Nijmegen, Haarlem, Thuis..." value="Nijmegen" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">Bestemming (Punt B)</label>
+          <input type="text" id="endLocation" placeholder="bijv. Düsseldorf, Strand Bloemendaal, AWD..." value="Düsseldorf" />
         </div>
         <div>
           <label style="font-size:0.8rem; color:var(--muted);">Vervoersmiddel</label>
           <select id="transportType">
-            <option value="auto">🚗 Auto</option>
-            <option value="boot">🚢 Boot / Varen</option>
-            <option value="fiets">🚲 Fiets</option>
-            <option value="benenwagen">🥾 Wandelen</option>
+            <option value="driving">🚗 Auto</option>
+            <option value="bicycling">🚲 Fiets</option>
+            <option value="walking">🥾 Wandelen</option>
+            <option value="transit">🚢 OV / Varen</option>
           </select>
         </div>
       </div>
 
-      <div style="margin-top:14px;">
-        <button class="btn primary" style="width:100%;" onclick="generateRouteSpots()">⚡ Zoek Fotospots op dit Traject</button>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn primary" style="flex:1; font-weight:bold;" onclick="generateRouteSpots()">⚡ Zoek Fotospots &amp; Genereer Advies</button>
+        <button class="btn accent" id="mapsLinkBtn" style="flex:1; font-weight:bold;" onclick="openGoogleMaps()">🗺️ Open Navigation in Google Maps ➔</button>
       </div>
     </section>
 
@@ -68,63 +69,45 @@
   </main>
 
   <footer>
-    <span>Frisiania Photography · v5.0</span>
+    <span>Frisiania Photography · v12.0</span>
     <span>NAS Pad: /web/fotoset/route.html</span>
   </footer>
 
   <script>
-    const presets = {
-      'nijmegen_duesseldorf': [
-        {
-          km: 'KM 0',
-          title: 'Waalkade & Waalbrug Nijmegen',
-          type: '🏛️ Architectuur & Rivier',
-          text: 'Strakke bogen van de Waalbrug en reflectie in het Waalwater. Gebruik Stand Av f/8 op statief met EF-S 18-55mm lens.'
-        },
-        {
-          km: 'KM 35',
-          title: 'Rheinbrücke Emmerich am Rhein',
-          type: '🚢 Industrie & Hangbrug',
-          text: 'De langste hangbrug van Duitsland (Golden Gate aan de Rijn). Schitterend tijdens het Gouden Uur en zonsondergang. Gebruik CPL-filter tegen schittering op het water.'
-        },
-        {
-          km: 'KM 115',
-          title: 'MedienHafen Düsseldorf',
-          type: '🏛️ Moderne Architectuur',
-          text: 'Futuristische Gehry-gebouwen en skyline van Düsseldorf. Gebruik groothoeklens (18mm) en Stand Av f/8-f/11 voor haarscherpe details.'
-        }
-      ],
-      'duinen_strand': [
-        {
-          km: 'KM 0',
-          title: 'Amsterdamse Waterleidingduinen (AWD)',
-          type: '🌲 Natuur & Damherten',
-          text: 'Bekend om de tamme damherten en zachte lichtval. Canon EF-S 55-250mm IS op XS Monopod. Fotografeer op ooghoogte van het dier.'
-        },
-        {
-          km: 'KM 12',
-          title: 'Strand Bloemendaal / Zandvoort',
-          type: '🐕 Strand & Zee',
-          text: 'Opspattend zeewater en rennende honden. Stand Tv op 1/1000s met EF-S 55-250mm IS lens + siliconen hoes om de camera tegen zand.'
-        }
-      ],
-      'gelderse_poort': [
-        {
-          km: 'KM 0',
-          title: 'Millingerwaard Uiterwaarden',
-          type: '🌲 Konikpaarden & Ruige Natuur',
-          text: 'Struinen door uiterwaarden met wilde Konikpaarden. Telezoomlens 55-250mm IS aanbevolen.'
-        }
-      ]
-    };
-
     function generateRouteSpots() {
-      const key = document.getElementById('routePreset').value;
-      const spots = presets[key] || [];
+      const start = document.getElementById('startLocation').value.trim() || 'Vertrekpunt';
+      const end = document.getElementById('endLocation').value.trim() || 'Bestemming';
+      const transport = document.getElementById('transportType').value;
       const grid = document.getElementById('spotsGrid');
       grid.innerHTML = '';
 
-      spots.forEach(spot => {
+      let modeSymbol = '🚗';
+      if (transport === 'bicycling') modeSymbol = '🚲';
+      if (transport === 'walking') modeSymbol = '🥾';
+      if (transport === 'transit') modeSymbol = '🚢';
+
+      const spot1 = {
+        km: 'PUNT A',
+        title: `Start: ${start}`,
+        type: '📷 Vertrek & Voorbereiding',
+        text: `Bereid je Canon EOS 250D voor in ${start}. Zorg dat accudruk 100% is, geheugenkaart leeg is en monteer de kitlens (18-55mm) of telezoom (55-250mm).`
+      };
+
+      const spot2 = {
+        km: 'TUSSENSTOP',
+        title: `Onderweg (${modeSymbol} Traject ${start} ➔ ${end})`,
+        type: '🌊 Landschap & Dynamiek',
+        text: `Let op onderweg op rivieren, viaducten, natuurgebieden en unieke lichtinval. Gebruik het CPL-polarisatiefilter tegen spiegelingen bij water of zonnestralen.`
+      };
+
+      const spot3 = {
+        km: 'PUNT B',
+        title: `Bestemming: ${end}`,
+        type: '🏛️ Fotolocatie & Shoot Goal',
+        text: `Aankomst bij ${end}. Stel je camera in op Stand Av (f/8 voor landschap/architectuur) of Stand Tv (1/1000s voor actie). Gebruik statief bij zonsondergang/schemering.`
+      };
+
+      [spot1, spot2, spot3].forEach(spot => {
         const card = document.createElement('article');
         card.className = 'card';
         card.innerHTML = `
@@ -142,8 +125,12 @@
       });
     }
 
-    function applyRoutePreset() {
-      generateRouteSpots();
+    function openGoogleMaps() {
+      const start = encodeURIComponent(document.getElementById('startLocation').value.trim() || 'Nijmegen');
+      const end = encodeURIComponent(document.getElementById('endLocation').value.trim() || 'Düsseldorf');
+      const mode = document.getElementById('transportType').value;
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${start}&destination=${end}&travelmode=${mode}`;
+      window.open(url, '_blank');
     }
 
     generateRouteSpots();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frisiania Photography — Inventaris &amp; Paklijst (v5.0)</title>
+  <title>Frisiania Photography — Inventaris &amp; Paklijst (v12.0)</title>
   <link rel="stylesheet" href="./style.css" />
   <style>
     .highlight-item {
@@ -19,7 +19,7 @@
       <div class="brand">
         <div class="brand-icon">🎒</div>
         <div>
-          <h1>Frisiania Photography <span class="version-pill">v5.0</span></h1>
+          <h1>Frisiania Photography <span class="version-pill">v12.0</span></h1>
           <small>Volledige apparatuurlijst &amp; Slimme Paklijst Generator</small>
         </div>
       </div>
@@ -35,58 +35,22 @@
   </header>
 
   <main>
-    
-    <!-- LIVE ONLINE WEER & DATUM CHECKER CARD -->
-    <section class="card" style="border: 2px solid var(--accent-2, #1f6feb); background: var(--surface-2, #161b22);">
+    <!-- SCENARIO & PAKLIJST GENERATOR CARD -->
+    <section class="card">
       <div class="card-top">
-        <h3>📅 Online Weer &amp; Regenhoes Adviseur</h3>
-        <span class="badge" id="weatherApiBadge">Open-Meteo Live API</span>
+        <h3>⚡ Slimme Shoot-Paklijst Generator &amp; Weer Adviseur</h3>
+        <span class="badge" id="packProgress">0 / 29 ingepakt</span>
       </div>
       <p style="color:var(--muted); font-size:0.88rem; margin:0 0 10px 0;">
-        Kies de datum en locatie van je fotoshoot. De app haalt de live online weersverwachting op en adviseert automatisch of je de <strong>JJC RI-9 Regenhoes</strong> moet inpakken:
+        Koppel je shoot-scenario, vrije fotolocatie en datum voor een live weercheck en automatisch apparatuuradvies:
       </p>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
         <div>
-          <label style="font-size:0.8rem; color:var(--muted); font-weight:bold;">📅 Datum van de Shoot</label>
-          <input type="date" id="shootDate" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text);" />
-        </div>
-        <div>
-          <label style="font-size:0.8rem; color:var(--muted); font-weight:bold;">📍 Fotolocatie</label>
-          <select id="shootLocation" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-            <option value="52.35,4.53">🌲 AWD / Duinen (Vogelenzang)</option>
-            <option value="52.40,4.54">🐕 Strand Bloemendaal / Zandvoort</option>
-            <option value="51.84,5.86">🏛️ Nijmegen / Waalkade</option>
-            <option value="51.22,6.77">🌆 Düsseldorf MedienHafen</option>
-            <option value="52.01,5.99">🌿 Veluwezoom Posbank</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="margin-top:12px;">
-        <button class="btn primary" style="width:100%; font-weight:bold;" onclick="fetchOnlineWeatherAdvice()">🌧️ Haal Online Weer Op &amp; Check Regenhoes</button>
-      </div>
-
-      <div id="liveWeatherResultBox" class="alert-box ok" style="margin-top:12px; display:none;">
-      </div>
-    </section>
-
-    <!-- SCENARIO & PAKLIJST GENERATOR CARD -->
-    <section class="card">
-      <div class="card-top">
-        <h3>⚡ Slimme Shoot-Paklijst Generator</h3>
-        <span class="badge" id="packProgress">0 / 29 ingepakt</span>
-      </div>
-      <p style="color:var(--muted); font-size:0.88rem; margin:0 0 10px 0;">
-        Kies een shoot-scenario. De generator vinkt automatisch de apparatuur voor je aan en licht deze groen op!
-      </p>
-
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
-        <div>
-          <label style="font-size:0.8rem; color:var(--muted);">Shoot Scenario / Locatie</label>
+          <label style="font-size:0.8rem; color:var(--muted);">1. Shoot Scenario</label>
           <select id="scenarioType" onchange="applyScenario()">
-            <option value="strand_hond">🐕 Strand / Zee met de hond</option>
             <option value="awd_dieren">🌲 Natuur &amp; Wildlife (AWD Damherten)</option>
+            <option value="strand_hond">🐕 Strand / Zee met de hond</option>
             <option value="astro">🌟 Astrofotografie &amp; Nachthemel</option>
             <option value="drone">🚁 Drone Luchtfotografie (DJI Mini 4 Pro)</option>
             <option value="architectuur">🏛️ Architectuur &amp; Stad (Symmetrie)</option>
@@ -98,14 +62,20 @@
           </select>
         </div>
         <div>
-          <label style="font-size:0.8rem; color:var(--muted);">Weer &amp; Temperatuur</label>
-          <select id="weatherType" onchange="applyScenario()">
-            <option value="zonnig_wind">Zonnig / Wind op het strand</option>
-            <option value="gouden_uur">Gouden Uur / Zacht Tegenlicht</option>
-            <option value="koud">Koud Weer (&lt;10°C) — Snelle Accudrainage</option>
-            <option value="regen_spat">Spatwater / Vochtig</option>
-          </select>
+          <label style="font-size:0.8rem; color:var(--muted);">2. Locatie (Vrij invullen)</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="locInput" placeholder="bijv. AWD, Bloemendaal, Nijmegen..." value="Amsterdamse Waterleidingduinen" />
+            <button class="btn" style="padding:6px 10px;" onclick="getGpsLocation()" title="Bepaal GPS-locatie">📍</button>
+          </div>
         </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">3. Datum Shoot</label>
+          <input type="date" id="dateInput" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn primary" style="width:100%; font-weight:bold;" onclick="fetchOnlineWeatherAdvice()">🌧️ Live Weer Ophalen &amp; Check Regenhoes Advies</button>
       </div>
 
       <div id="scenarioAdviseBox" class="alert-box ok" style="margin-top:12px;">
@@ -120,7 +90,7 @@
     <!-- ZOEKBALK -->
     <section class="card" style="margin-bottom:16px;">
       <div style="display:flex; gap:10px; align-items:center;">
-        <input type="text" id="searchInput" placeholder="🔍 Zoek op camera, lens, filter, statief..." oninput="filterInventory()" />
+        <input type="text" id="searchInput" placeholder="🔍 Zoek op camera, lens, regenhoes, filter, statief..." oninput="filterInventory()" />
       </div>
     </section>
 
@@ -209,7 +179,7 @@
       <article class="card">
         <div>
           <div class="card-top">
-            <h3>🎒 Accessoires &amp; 3D-Prints</h3>
+            <h3>🎒 Accessoires, Bescherming &amp; 3D-Prints</h3>
             <span class="badge">7 items</span>
           </div>
           <ul class="checklist">
@@ -227,7 +197,7 @@
   </main>
 
   <footer>
-    <span>Frisiania Photography · v5.0</span>
+    <span>Frisiania Photography · v12.0</span>
     <span>NAS Pad: /web/fotoset/uitrusting.html</span>
   </footer>
 
@@ -253,7 +223,7 @@
       'drone': {
         ids: ['cam3', 'acc6'],
         title: '🚁 Drone Luchtfotografie',
-        text: '<strong>Geadviseerde Set-up:</strong> DJI Mini 4 Pro, Smart Controller, reserve-accu\'s (in warme zak). Check GoDrone voor no-flyzones en windkracht.'
+        text: '<strong>Geadviseerde Set-up:</strong> DJI Mini 4 Pro, Smart Controller, reserve-accu's (in warme zak). Check GoDrone voor no-flyzones en windkracht.'
       },
       'architectuur': {
         ids: ['cam1', 'opt1', 'opt9', 'stp2', 'acc6'],
@@ -287,22 +257,120 @@
       }
     };
 
+    let userLat = 52.348;
+    let userLon = 4.542;
+
+    function setDefaultDate() {
+      const today = new Date();
+      const dateStr = today.toISOString().split('T')[0];
+      document.getElementById('dateInput').value = dateStr;
+    }
+
+    function getGpsLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          userLat = pos.coords.latitude;
+          userLon = pos.coords.longitude;
+          document.getElementById('locInput').value = `GPS (${userLat.toFixed(3)}, ${userLon.toFixed(3)})`;
+          fetchOnlineWeatherAdvice();
+        }, err => {
+          alert('Kan GPS niet ophalen. Typ je locatie handmatig in.');
+        });
+      }
+    }
+
+    async function fetchOnlineWeatherAdvice() {
+      const scenario = document.getElementById('scenarioType').value;
+      const locText = document.getElementById('locInput').value.trim() || 'AWD';
+      const dateVal = document.getElementById('dateInput').value;
+      const box = document.getElementById('scenarioAdviseBox');
+
+      box.className = 'alert-box warn';
+      box.innerHTML = `<strong>⏳ Ophalen live weer voor ${locText} op ${dateVal}...</strong>`;
+
+      let lat = userLat;
+      let lon = userLon;
+
+      const lowerLoc = locText.toLowerCase();
+      if (lowerLoc.includes('nijmegen')) { lat = 51.842; lon = 5.864; }
+      else if (lowerLoc.includes('bloemendaal') || lowerLoc.includes('strand')) { lat = 52.406; lon = 4.548; }
+      else if (lowerLoc.includes('düsseldorf') || lowerLoc.includes('dusseldorf')) { lat = 51.227; lon = 6.773; }
+      else if (lowerLoc.includes('awd') || lowerLoc.includes('duin')) { lat = 52.348; lon = 4.542; }
+
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,windspeed_10m_max&timezone=auto`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        let rainSum = 0;
+        let rainProb = 0;
+        let tempMin = 12;
+        let tempMax = 18;
+
+        if (data && data.daily && data.daily.precipitation_sum) {
+          const dates = data.daily.time || [];
+          let idx = dates.indexOf(dateVal);
+          if (idx === -1) idx = 0;
+          rainSum = data.daily.precipitation_sum[idx] || 0;
+          rainProb = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[idx] || 0) : 0;
+          tempMin = data.daily.temperature_2m_min ? (data.daily.temperature_2m_min[idx] || 10) : 10;
+          tempMax = data.daily.temperature_2m_max ? (data.daily.temperature_2m_max[idx] || 15) : 15;
+        }
+
+        const p = scenarioPresets[scenario];
+        let adviseHtml = p ? p.text : '';
+
+        const rainNeeded = (rainSum > 0.1 || rainProb >= 20);
+        let rainAlert = '';
+
+        if (rainNeeded) {
+          rainAlert = `<br/><br/>🌧️ <strong>WEER-ALERT (${locText} op ${dateVal}): REGEN VERWACHT!</strong><br/>Verwachte neerslag: <strong>${rainSum} mm</strong> (Kans: ${rainProb}%). ⚠️ <strong>SLIM ADVIES: Neem de JJC RI-9 Camera Raincoat mee!</strong> Deze beschermt je EOS 250D en telezoomlens tegen waterschade.`;
+          box.className = 'alert-box danger';
+        } else {
+          rainAlert = `<br/><br/>☀️ <strong>WEER-BERICHT (${locText} op ${dateVal}): DROOG WEER</strong><br/>Verwachte neerslag: 0.0 mm. Temp: ${tempMin}°C - ${tempMax}°C. Regenhoes is optioneel; je siliconen case volstaat voor basisbescherming.`;
+          box.className = 'alert-box ok';
+        }
+
+        if (tempMin < 10) {
+          rainAlert += `<br/>🥶 <strong>Koud Weer Waarschuwing (${tempMin}°C):</strong> Accu's ontladen sneller! Bewaar je reserve-accu in een warme binnenzak.`;
+        }
+
+        box.innerHTML = adviseHtml + rainAlert;
+
+        // Auto-check items
+        if (p) {
+          p.ids.forEach(id => {
+            const cb = document.querySelector(`input[data-id="${id}"]`);
+            if (cb) cb.checked = true;
+          });
+        }
+
+        // Auto-check raincoat if rain needed
+        const cbRain = document.querySelector(`input[data-id="acc7"]`);
+        const lblRain = document.getElementById('lbl-acc7');
+        if (cbRain) {
+          cbRain.checked = rainNeeded;
+          if (lblRain) {
+            if (rainNeeded) lblRain.classList.add('highlight-item');
+            else lblRain.classList.remove('highlight-item');
+          }
+        }
+
+        updateProgress();
+
+      } catch (err) {
+        box.className = 'alert-box warn';
+        box.innerHTML = `<strong>⚠️ Geen live internetverbinding.</strong> Gebruik de standaard scenario presets.`;
+      }
+    }
+
     function applyScenario() {
       const type = document.getElementById('scenarioType').value;
-      const weather = document.getElementById('weatherType').value;
       const box = document.getElementById('scenarioAdviseBox');
       const p = scenarioPresets[type];
 
-      let weatherExtra = '';
-      if (weather === 'koud') {
-        weatherExtra = '<br/><strong>🥶 Koud Weer Tip (&lt;10°C):</strong> LiPo-accu\'s verliezen capaciteit in de kou. Bewaar reserve-accu\'s in je warme binnenzak tot gebruik!';
-      } else if (weather === 'zonnig_wind') {
-        weatherExtra = '<br/><strong>🌬️ Wind & Stuifzand Tip:</strong> Gebruik het CPL-polarisatiefilter tegen schittering en wissel nooit lenzen in de open wind.';
-      } else if (weather === 'regen_spat') {
-        weatherExtra = '<br/><strong>🌧️ Spatwater Tip:</strong> De witte siliconen case beschermt je 250D. Houd een droogdoekje paraat voor de frontlens.';
-      }
-
-      box.innerHTML = (p ? p.text : '') + weatherExtra;
+      box.className = 'alert-box ok';
+      box.innerHTML = p ? p.text : '';
 
       document.querySelectorAll('.checklist li label').forEach(lbl => lbl.classList.remove('highlight-item'));
 
@@ -347,6 +415,7 @@
     }
 
     function initFromUrlParams() {
+      setDefaultDate();
       const urlParams = new URLSearchParams(window.location.search);
       const scen = urlParams.get('scenario');
       if (scen && scenarioPresets[scen]) {
